@@ -80,7 +80,9 @@ def test_decode_access_token_rejects_bad_signature_and_algorithm() -> None:
         "exp": int((now + timedelta(minutes=30)).timestamp()),
     }
 
-    wrong_key_token = jwt.encode(claims, "wrong-secret-key-with-at-least-32-chars", algorithm="HS256")
+    wrong_key_token = jwt.encode(
+        claims, "wrong-secret-key-with-at-least-32-chars", algorithm="HS256"
+    )
     with pytest.raises(AuthenticationError):
         decode_access_token(wrong_key_token, settings=settings)
 
