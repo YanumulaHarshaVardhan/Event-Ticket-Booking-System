@@ -1,0 +1,53 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Environment files containing secrets
+.env
+.env.*
+!.env.example
+
+# Node.js / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# IDE & Editor configuration
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS & Temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated test reports (keep directory tracked via .gitkeep)
+reports/*
+!reports/.gitkeep
