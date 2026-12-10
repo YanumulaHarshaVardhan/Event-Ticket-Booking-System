@@ -1,7 +1,7 @@
 """Unit and API tests for user registration (POST /api/auth/register)."""
 
-from collections.abc import Generator
 import uuid
+from collections.abc import Generator
 
 import pytest
 from fastapi.testclient import TestClient
