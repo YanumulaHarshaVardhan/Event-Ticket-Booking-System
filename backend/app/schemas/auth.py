@@ -46,3 +46,27 @@ class UserResponse(BaseModel):
     name: str
     email: str
     role: UserRole
+
+
+class LoginRequest(BaseModel):
+    """Payload for user authentication."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    email: EmailStr
+    password: StrictStr = Field(..., min_length=1, max_length=MAX_PASSWORD_LENGTH)
+
+    @field_validator("email", mode="before")
+    @classmethod
+    def normalize_email_input(cls, value: object) -> object:
+        """Trim and lowercase email strings before validation."""
+        if isinstance(value, str):
+            return normalize_email(value)
+        return value
+
+
+class TokenResponse(BaseModel):
+    """Bearer access token response."""
+
+    access_token: str
+    token_type: str = "bearer"  # noqa: S105 - OAuth2 token type literal, not a secret

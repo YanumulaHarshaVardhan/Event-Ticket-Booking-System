@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.db.session import get_db
 from app.repositories.user_repository import UserRepository
-from app.schemas.auth import RegisterRequest, UserResponse
+from app.schemas.auth import LoginRequest, RegisterRequest, TokenResponse, UserResponse
 from app.services.auth_service import AuthService
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
@@ -31,3 +31,18 @@ def register_customer(
     """Create a new CUSTOMER user account."""
     user = auth_service.register_customer(payload)
     return UserResponse.model_validate(user)
+
+
+@router.post(
+    "/login",
+    response_model=TokenResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Authenticate user and issue JWT access token",
+)
+def login(
+    payload: LoginRequest,
+    auth_service: Annotated[AuthService, Depends(get_auth_service)],
+) -> TokenResponse:
+    """Authenticate an existing user and return a bearer JWT."""
+    access_token = auth_service.authenticate_user(payload)
+    return TokenResponse(access_token=access_token)
