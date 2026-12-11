@@ -30,7 +30,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         allow_origins=settings.allowed_cors_origins,
         allow_credentials=True,
         allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-        allow_headers=["Authorization", "Content-Type"],
+        allow_headers=["Authorization", "Content-Type", "Accept"],
     )
 
     register_exception_handlers(application)

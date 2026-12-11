@@ -44,3 +44,30 @@ def test_openapi_and_swagger_docs_are_available() -> None:
     assert "/api/events/{event_id}/add-seats" in paths
     assert "/api/bookings/me" in paths
     assert "/api/bookings/{booking_id}/cancel" in paths
+
+
+@pytest.mark.unit
+def test_cors_preflight_allows_configured_origin_and_blocks_unknown() -> None:
+    """CORS preflight OPTIONS succeeds for configured origin and rejects unknown origins."""
+    app = create_app()
+    client = TestClient(app)
+
+    ok_preflight = client.options(
+        "/api/auth/register",
+        headers={
+            "Origin": "http://localhost:5173",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type",
+        },
+    )
+    assert ok_preflight.status_code == 200
+    assert ok_preflight.headers.get("access-control-allow-origin") == "http://localhost:5173"
+
+    blocked_preflight = client.options(
+        "/api/auth/register",
+        headers={
+            "Origin": "http://evil.example.com",
+            "Access-Control-Request-Method": "POST",
+        },
+    )
+    assert blocked_preflight.status_code == 400
