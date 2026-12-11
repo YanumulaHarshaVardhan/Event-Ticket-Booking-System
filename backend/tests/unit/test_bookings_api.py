@@ -193,7 +193,9 @@ def test_book_tickets_rejects_invalid_quantities_past_and_insufficient_seats() -
         )
         headers = {"Authorization": f"Bearer {tokens['cust_a']}"}
 
-        assert client.post(f"/api/events/{upcoming.id}/book", json={"tickets": 2}).status_code == 401
+        assert (
+            client.post(f"/api/events/{upcoming.id}/book", json={"tickets": 2}).status_code == 401
+        )
 
         for bad_payload in [
             {"tickets": 0},
@@ -380,4 +382,6 @@ def test_cannot_cancel_booking_after_event_started() -> None:
         )
         assert cancel_resp.status_code == 400
         assert event.available_seats == 8
-        assert booking_repo.get_booking_by_id(uuid.UUID(booking_id)).status == BookingStatus.CONFIRMED
+        saved_booking = booking_repo.get_booking_by_id(uuid.UUID(booking_id))
+        assert saved_booking is not None
+        assert saved_booking.status == BookingStatus.CONFIRMED
