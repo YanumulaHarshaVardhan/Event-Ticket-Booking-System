@@ -24,10 +24,13 @@ htmlcov/
 .env.*
 !.env.example
 
-# Node.js / Frontend
+# Node.js / Frontend / E2E
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/
+e2e/node_modules/
+e2e/test-results/
+e2e/playwright-report/
 npm-debug.log*
 
 # IDE & Editor configuration
