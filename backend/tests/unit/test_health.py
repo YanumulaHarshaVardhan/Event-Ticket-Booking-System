@@ -36,3 +36,11 @@ def test_openapi_and_swagger_docs_are_available() -> None:
     assert "/health" in paths
     assert "/api/auth/register" in paths
     assert "/api/auth/login" in paths
+    assert "/api/auth/me" in paths
+    assert "/api/events" in paths
+    assert "/api/events/search" in paths
+    assert "/api/events/{event_id}" in paths
+    assert "/api/events/{event_id}/book" in paths
+    assert "/api/events/{event_id}/add-seats" in paths
+    assert "/api/bookings/me" in paths
+    assert "/api/bookings/{booking_id}/cancel" in paths
