@@ -18,7 +18,10 @@ class BookingRepository:
     def get_event_for_update(self, event_id: uuid.UUID) -> Event | None:
         """Lock and fetch an active (non-deleted) Event row using SELECT FOR UPDATE."""
         stmt = (
-            select(Event).where(Event.id == event_id, Event.is_deleted.is_(False)).with_for_update()
+            select(Event)
+            .where(Event.id == event_id, Event.is_deleted.is_(False))
+            .with_for_update()
+            .execution_options(populate_existing=True)
         )
         return self._db.scalar(stmt)
 
@@ -30,13 +33,23 @@ class BookingRepository:
     def get_booking_with_event_for_update(
         self, booking_id: uuid.UUID
     ) -> tuple[Booking, Event] | None:
-        """Lock Event first and then Booking to maintain consistent deadlock-free lock order."""
+        """Lock Event first and then Booking, refreshing any cached identity-map state."""
         initial = self.get_booking_by_id(booking_id)
         if initial is None:
             return None
 
-        event = self._db.scalar(select(Event).where(Event.id == initial.event_id).with_for_update())
-        booking = self._db.scalar(select(Booking).where(Booking.id == booking_id).with_for_update())
+        event = self._db.scalar(
+            select(Event)
+            .where(Event.id == initial.event_id)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
+        booking = self._db.scalar(
+            select(Booking)
+            .where(Booking.id == booking_id)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
         if booking is None or event is None:
             return None
         return booking, event
