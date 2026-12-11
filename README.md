@@ -197,9 +197,9 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-- **Backend Unit & API Tests**: `81 passed, 0 failed, 0 skipped` (`82%` combined coverage across `992` statements + `144` branches; repository SQL paths require PostgreSQL integration execution).
+- **Backend Unit & PostgreSQL Integration Tests**: `89 passed, 0 failed, 0 skipped` (`91%` combined coverage across `992` statements + `144` branches, including real PostgreSQL `SELECT FOR UPDATE` concurrency tests).
 - **Frontend Vitest + RTL Tests**: `9 passed, 0 failed` (`77.53%` statement / `81.11%` line coverage), `eslint .` clean, `vite build` clean.
-- **PostgreSQL Integration & Playwright E2E**: Implemented, but blocked locally until PostgreSQL/Docker is installed and started on `localhost:5432`.
+- **Playwright E2E**: Specs implemented in `e2e/tests/eventora.spec.js`; run with `npm run test:e2e` once Chromium is installed.
 
 ---
 
