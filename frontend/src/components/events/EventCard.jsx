@@ -1,0 +1,108 @@
+import { Calendar, Clock, Drama, MapPin, Mic, Music, Ticket, Trophy } from 'lucide-react'
+import {
+  CATEGORY_CONFIG,
+  formatCurrency,
+  formatEventDate,
+  formatEventTime,
+  isEventStarted,
+} from '../../utils/formatters'
+
+const CATEGORY_ICONS = {
+  concert: Music,
+  conference: Mic,
+  sports: Trophy,
+  theatre: Drama,
+}
+
+export function EventCard({ event, onBook }) {
+  const categoryMeta = CATEGORY_CONFIG[event.category] || CATEGORY_CONFIG.concert
+  const CategoryIcon = CATEGORY_ICONS[event.category] || Ticket
+  const started = isEventStarted(event.event_datetime)
+  const soldOut = event.available_seats <= 0
+  const limited = !soldOut && event.available_seats <= 10
+  const bookDisabled = soldOut || started
+
+  let statusBadge = (
+    <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200">
+      Available
+    </span>
+  )
+  if (soldOut) {
+    statusBadge = (
+      <span className="inline-flex items-center rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-semibold text-red-700 ring-1 ring-red-200">
+        Sold out
+      </span>
+    )
+  } else if (started) {
+    statusBadge = (
+      <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-200">
+        Started
+      </span>
+    )
+  } else if (limited) {
+    statusBadge = (
+      <span className="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800 ring-1 ring-amber-200">
+        Limited availability
+      </span>
+    )
+  }
+
+  return (
+    <article className="surface-card flex flex-col overflow-hidden transition hover:shadow-md">
+      <div
+        className={`flex items-center justify-between bg-gradient-to-r ${categoryMeta.bannerClass} px-5 py-3 text-white`}
+      >
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider">
+          <CategoryIcon className="h-4 w-4" aria-hidden="true" />
+          {categoryMeta.label}
+        </span>
+        <span className="rounded-md bg-white/20 px-2 py-0.5 font-mono text-[11px] font-medium">
+          {event.event_code}
+        </span>
+      </div>
+
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="text-lg font-bold leading-snug text-slate-900">{event.name}</h3>
+          {statusBadge}
+        </div>
+
+        <dl className="mt-4 space-y-2 text-sm text-slate-600">
+          <div className="flex items-center gap-2">
+            <MapPin className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+            <dd className="truncate">{event.venue}</dd>
+          </div>
+          <div className="flex items-center gap-2">
+            <Calendar className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+            <dd>{formatEventDate(event.event_datetime)}</dd>
+          </div>
+          <div className="flex items-center gap-2">
+            <Clock className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+            <dd>{formatEventTime(event.event_datetime)}</dd>
+          </div>
+        </dl>
+
+        <div className="mt-6 flex items-end justify-between border-t border-slate-100 pt-4">
+          <div>
+            <p className="text-xs font-medium text-slate-500">Ticket price</p>
+            <p className="text-xl font-bold text-slate-900">
+              {formatCurrency(event.ticket_price)}
+            </p>
+            <p className="mt-0.5 text-xs text-slate-500">
+              {event.available_seats} {event.available_seats === 1 ? 'seat' : 'seats'} left
+            </p>
+          </div>
+
+          <button
+            type="button"
+            disabled={bookDisabled}
+            onClick={() => onBook(event)}
+            className="btn-primary"
+          >
+            {soldOut ? 'Sold Out' : started ? 'Ended' : 'Book'}
+          </button>
+        </div>
+      </div>
+    </article>
+  )
+}
