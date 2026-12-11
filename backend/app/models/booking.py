@@ -32,9 +32,7 @@ class Booking(Base):
     __tablename__ = "bookings"
     __table_args__ = (
         CheckConstraint("tickets >= 1", name="ck_bookings_tickets_positive"),
-        CheckConstraint(
-            "ticket_price_at_booking >= 0", name="ck_bookings_unit_price_nonnegative"
-        ),
+        CheckConstraint("ticket_price_at_booking >= 0", name="ck_bookings_unit_price_nonnegative"),
         CheckConstraint("total_price >= 0", name="ck_bookings_total_price_nonnegative"),
         Index("ix_bookings_user_booked_at", "user_id", "booked_at"),
     )

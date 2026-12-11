@@ -210,9 +210,7 @@ def test_admin_deletes_event_preserving_booking_history_policy() -> None:
         cust_headers = {"Authorization": f"Bearer {customer_token}"}
 
         assert client.delete(f"/api/events/{unbooked.id}").status_code == 401
-        assert (
-            client.delete(f"/api/events/{unbooked.id}", headers=cust_headers).status_code == 403
-        )
+        assert client.delete(f"/api/events/{unbooked.id}", headers=cust_headers).status_code == 403
 
         del_free = client.delete(f"/api/events/{unbooked.id}", headers=admin_headers)
         assert del_free.status_code == 200
