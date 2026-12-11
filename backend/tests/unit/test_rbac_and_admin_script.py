@@ -13,7 +13,8 @@ from app.core.security import create_access_token, hash_password, verify_passwor
 from app.dependencies.auth import get_user_repository, require_admin
 from app.main import create_app
 from app.models.user import User, UserRole
-from scripts.create_admin import create_admin_user, main as create_admin_main
+from scripts.create_admin import create_admin_user
+from scripts.create_admin import main as create_admin_main
 from tests.unit.test_auth_register import FakeUserRepository
 
 
@@ -152,3 +153,46 @@ def test_create_admin_cli_prompts_without_echo_and_validates(
     assert created is not None
     assert created.role == UserRole.ADMIN
     assert verify_password("SecureCliPass123!", created.password_hash) is True
+
+
+@pytest.mark.unit
+def test_create_admin_cli_rejects_mismatched_and_invalid_inputs(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """CLI main() returns non-zero on password mismatch, invalid email, or short password."""
+    repo = FakeUserRepository()
+
+    passwords = iter(["PasswordOne1!", "PasswordTwo2!"])
+    monkeypatch.setattr("scripts.create_admin.getpass.getpass", lambda _="": next(passwords))
+    assert (
+        create_admin_main(
+            argv=["--name", "Admin", "--email", "admin@example.com"],
+            repo_override=repo,
+        )
+        == 1
+    )
+
+    monkeypatch.setattr("scripts.create_admin.getpass.getpass", lambda _="": "StrongPass123!")
+    assert (
+        create_admin_main(
+            argv=["--name", "   ", "--email", "admin@example.com"],
+            repo_override=repo,
+        )
+        == 1
+    )
+    assert (
+        create_admin_main(
+            argv=["--name", "Admin", "--email", "bad-email"],
+            repo_override=repo,
+        )
+        == 1
+    )
+
+    monkeypatch.setattr("scripts.create_admin.getpass.getpass", lambda _="": "short")
+    assert (
+        create_admin_main(
+            argv=["--name", "Admin", "--email", "admin@example.com"],
+            repo_override=repo,
+        )
+        == 1
+    )
