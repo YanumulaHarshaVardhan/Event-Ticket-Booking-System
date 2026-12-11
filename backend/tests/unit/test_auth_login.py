@@ -98,6 +98,7 @@ def test_login_unknown_email_and_wrong_password_return_identical_401() -> None:
         {"email": "user@example.com"},
         {"password": "StrongPassword123!"},
         {"email": "invalid-email", "password": "StrongPassword123!"},
+        {"email": 12345, "password": "StrongPassword123!"},
         {"email": "user@example.com", "password": ""},
         {"email": "user@example.com", "password": 12345678},
     ],

@@ -104,3 +104,39 @@ def test_get_db_rolls_back_and_closes_on_exception(monkeypatch: pytest.MonkeyPat
 
     assert dummy.rolled_back is True
     assert dummy.closed is True
+
+
+@pytest.mark.unit
+def test_settings_rejects_non_postgres_and_matching_test_db_and_bad_cors() -> None:
+    """Settings validates PostgreSQL schemes, distinct test DB URL, and CORS formats."""
+    with pytest.raises(ValidationError):
+        Settings(
+            _env_file=None,
+            database_url="sqlite:///./local.db",
+            jwt_secret_key="x" * 40,
+        )
+
+    pg_url = "postgresql+psycopg://postgres:postgres@localhost:5432/event_booking_dev"
+    with pytest.raises(ValidationError):
+        Settings(
+            _env_file=None,
+            database_url=pg_url,
+            test_database_url=pg_url,
+            jwt_secret_key="x" * 40,
+        )
+
+    with pytest.raises(ValidationError):
+        Settings(
+            _env_file=None,
+            database_url=pg_url,
+            jwt_secret_key="x" * 40,
+            allowed_cors_origins='{"not": "a-list"}',
+        )
+
+    empty_cors = Settings(
+        _env_file=None,
+        database_url=pg_url,
+        jwt_secret_key="x" * 40,
+        allowed_cors_origins="",
+    )
+    assert empty_cors.allowed_cors_origins == []

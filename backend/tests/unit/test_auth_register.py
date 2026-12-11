@@ -141,6 +141,7 @@ def test_register_concurrent_integrity_error_returns_409() -> None:
         {"name": "", "email": "a@example.com", "password": "StrongPassword123!"},
         {"name": "   \t\n ", "email": "a@example.com", "password": "StrongPassword123!"},
         {"name": "Valid Name", "email": "not-an-email", "password": "StrongPassword123!"},
+        {"name": "Valid Name", "email": 12345, "password": "StrongPassword123!"},
         {"name": "Valid Name", "email": "a@example.com", "password": "short"},
         {"name": "Valid Name", "email": "a@example.com", "password": "A" * 129},
         {"name": "Valid Name", "email": "a@example.com"},

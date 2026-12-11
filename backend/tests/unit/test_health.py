@@ -19,3 +19,20 @@ def test_health_check_returns_ok_status() -> None:
     assert payload == {"status": "ok"}
     assert "database" not in payload
     assert "secret" not in payload
+
+
+@pytest.mark.unit
+def test_openapi_and_swagger_docs_are_available() -> None:
+    """Swagger UI and OpenAPI JSON expose documented Day 1 routes."""
+    app = create_app()
+    client = TestClient(app)
+
+    docs_resp = client.get("/docs")
+    openapi_resp = client.get("/openapi.json")
+
+    assert docs_resp.status_code == 200
+    assert openapi_resp.status_code == 200
+    paths = openapi_resp.json()["paths"]
+    assert "/health" in paths
+    assert "/api/auth/register" in paths
+    assert "/api/auth/login" in paths

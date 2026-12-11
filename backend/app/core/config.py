@@ -69,7 +69,7 @@ class Settings(BaseSettings):
             stripped = value.strip()
             if not stripped:
                 return []
-            if stripped.startswith("["):
+            if stripped.startswith(("[", "{")):
                 parsed = json.loads(stripped)
                 if not isinstance(parsed, list):
                     raise ValueError("ALLOWED_CORS_ORIGINS JSON value must be a list.")
