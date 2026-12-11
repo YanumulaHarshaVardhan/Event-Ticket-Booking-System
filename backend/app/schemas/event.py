@@ -78,6 +78,12 @@ class EventUpdateRequest(EventBaseRequest):
     """Payload for replacing an existing event via PUT."""
 
 
+class EventMessageResponse(BaseModel):
+    """Simple operational status message for event actions."""
+
+    detail: str
+
+
 class EventResponse(BaseModel):
     """Serialized event details returned by the API."""
 
