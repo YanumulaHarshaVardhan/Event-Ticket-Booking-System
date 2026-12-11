@@ -44,6 +44,20 @@ class ConflictError(AppError):
         super().__init__(detail=detail, status_code=status.HTTP_409_CONFLICT)
 
 
+class NotFoundError(AppError):
+    """Raised when a requested resource does not exist."""
+
+    def __init__(self, detail: str = "Resource not found") -> None:
+        super().__init__(detail=detail, status_code=status.HTTP_404_NOT_FOUND)
+
+
+class BadRequestError(AppError):
+    """Raised when a domain business rule rejects a request."""
+
+    def __init__(self, detail: str) -> None:
+        super().__init__(detail=detail, status_code=status.HTTP_400_BAD_REQUEST)
+
+
 def register_exception_handlers(app: FastAPI) -> None:
     """Register domain exception handlers without masking unexpected server bugs."""
 

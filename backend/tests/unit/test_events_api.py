@@ -255,7 +255,7 @@ def test_create_event_rejects_duplicate_and_concurrent_event_code() -> None:
     ],
 )
 def test_create_event_rejects_invalid_inputs_with_422(bad_override: dict) -> None:
-    """Invalid event fields, categories, naive dates, negative prices, and non-int seats return 422."""
+    """Invalid fields, categories, naive dates, negative prices, and non-int seats return 422."""
     repo = FakeEventRepository()
     for client, admin_token, _ in _setup_client(repo):
         resp = client.post(

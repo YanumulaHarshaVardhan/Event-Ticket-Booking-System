@@ -7,6 +7,7 @@ from app.core.config import Settings, get_settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging, get_logger
 from app.routers.auth import router as auth_router
+from app.routers.events import router as events_router
 
 
 def create_app(settings_override: Settings | None = None) -> FastAPI:
@@ -33,6 +34,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
 
     register_exception_handlers(application)
     application.include_router(auth_router)
+    application.include_router(events_router)
 
     @application.get("/health", tags=["health"], summary="Health check")
     def health_check() -> dict[str, str]:
