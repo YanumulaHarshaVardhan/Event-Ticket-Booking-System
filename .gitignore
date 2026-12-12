@@ -51,6 +51,6 @@ Thumbs.db
 *.sqlite
 *.sqlite3
 
-# Generated test reports (keep directory tracked via .gitkeep)
+# Generated HTML coverage directories (keep XML test/coverage reports tracked)
 reports/*
-!reports/.gitkeep
+!reports/*.xml
