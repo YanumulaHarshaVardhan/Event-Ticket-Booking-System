@@ -28,17 +28,37 @@ A full-stack **Event Ticket Booking System** built with **FastAPI**, **SQLAlchem
 
 ## Application Screenshots
 
-### 1. Login Page
+### 1. Login Page (`/login`)
+Split-card authentication screen with Eventora branding, email/password inputs with show/hide password toggle, inline validation feedback, and JWT sign-in (`POST /api/auth/login`).
 ![Eventora Login Page](screenshots/01-login-page.jpg)
 
-### 2. Create Account Page
+### 2. Create Account Page (`/register`)
+Public customer registration page enforcing client-side validation (name, email format, 8–128 character password policy, and password confirmation) while always creating `CUSTOMER` accounts (`POST /api/auth/register`).
 ![Eventora Register Page](screenshots/02-register-page.jpg)
 
-### 3. Events Dashboard & Filters
+### 3. Events Dashboard & Multi-Filter Search (`/events`)
+Compact hero banner with quick actions (`Browse Events`, `My Bookings`) above the live **Find Events** toolbar—supporting event name, venue/city, `From date` / `To date` range, `Min` / `Max` price range, multi-select category pills (`Concert`, `Conference`, `Sports`, `Theatre`), result counter, and `Clear Filters` reset.
 ![Eventora Events Dashboard](screenshots/03-events-dashboard.jpg)
 
-### 4. Event Cards & Booking Action
+### 4. Upcoming Event Cards & Availability States
+Responsive equal-height event cards displaying category banners, unique event codes, category artwork thumbnails, availability badges (`Available`, `Limited availability`, `Sold out`), venue/date/time details, INR pricing, remaining seat counts, and disabled `Sold Out` state for zero-seat events.
 ![Eventora Event Cards](screenshots/04-event-cards-and-booking.jpg)
+
+### 5. Booking Confirmation Modal
+Atomic ticket booking confirmation dialog showing the generated Booking ID, event name and schedule, ticket quantity, `Decimal`-accurate total price, `CONFIRMED` status badge, and quick navigation to `Continue Browsing` or `View My Bookings`.
+![Eventora Booking Confirmation](screenshots/05-booking-confirmation.jpg)
+
+### 6. My Bookings & Cancellation History (`/bookings`)
+Authenticated user's personal reservation history (`GET /api/bookings/me`) with status filter tabs (`All Bookings`, `Confirmed`, `Cancelled`), historical total prices preserved at booking time, and `Cancel Booking` actions (`POST /api/bookings/{id}/cancel`) for eligible future confirmed bookings.
+![Eventora My Bookings](screenshots/06-my-bookings.jpg)
+
+### 7. Admin Event Management Dashboard (`/admin`)
+Role-protected management console (`ADMIN` role verified server-side) featuring live summary metrics (upcoming events, total available seats, sold-out count), instant search/category filtering, `+ Add Event` creation, and row-level `+ Seats`, `Edit`, and `Delete` actions.
+![Eventora Admin Dashboard](screenshots/07-admin-dashboard.jpg)
+
+### 8. Admin Edit Event Modal (`PUT /api/events/{id}`)
+Pre-populated event update modal allowing administrators to edit `Event Code`, `Category`, `Event Name`, `Venue`, `Date`, `Time`, `Ticket Price (INR)`, and `Available Seats` while preserving existing booking history and historical prices.
+![Eventora Admin Edit Event](screenshots/08-admin-edit-event.jpg)
 
 ---
 
