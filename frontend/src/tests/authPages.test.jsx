@@ -121,7 +121,9 @@ describe('Authentication pages and route protection', () => {
     })
 
     await user.click(screen.getByRole('button', { name: /sign in/i }))
-    expect(await screen.findByText(/discover & book unforgettable events/i)).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', { name: /discover & book unforgettable events/i }),
+    ).toBeInTheDocument()
   })
 
   it('redirects unauthenticated users to login and blocks customers from /admin', async () => {

@@ -1,16 +1,22 @@
 import {
+  Calendar,
   CalendarRange,
   CalendarSearch,
   Check,
+  Drama,
   MapPin,
+  Music,
   RefreshCw,
   RotateCcw,
   Search,
   SlidersHorizontal,
   Sparkles,
+  Ticket,
+  Trophy,
+  Users,
 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { BookingConfirmationModal } from '../components/bookings/BookingConfirmationModal'
 import { BookingModal } from '../components/bookings/BookingModal'
 import { EventCard } from '../components/events/EventCard'
@@ -29,10 +35,10 @@ const INITIAL_FILTERS = {
 }
 
 const CATEGORY_OPTIONS = [
-  { value: 'concert', label: 'Concert' },
-  { value: 'conference', label: 'Conference' },
-  { value: 'sports', label: 'Sports' },
-  { value: 'theatre', label: 'Theatre' },
+  { value: 'concert', label: 'Concert', icon: Music },
+  { value: 'conference', label: 'Conference', icon: Users },
+  { value: 'sports', label: 'Sports', icon: Trophy },
+  { value: 'theatre', label: 'Theatre', icon: Drama },
 ]
 
 function isFilterValueActive(value) {
@@ -135,31 +141,167 @@ export function EventsPage() {
 
   return (
     <div className="space-y-8">
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 px-6 py-10 text-white shadow-xl shadow-indigo-900/15 sm:px-10 sm:py-12">
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#5B35F5] via-[#6D28D9] to-[#4C1D95] px-6 py-9 text-white shadow-xl shadow-indigo-900/20 sm:px-10 sm:py-11">
         <div
-          className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-white/10 blur-2xl"
+          className="pointer-events-none absolute -left-12 -top-12 h-56 w-56 rounded-full bg-white/10 blur-2xl"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -bottom-16 right-24 h-48 w-48 rounded-full bg-fuchsia-400/20 blur-2xl"
+          className="pointer-events-none absolute -bottom-16 right-16 h-64 w-64 rounded-full bg-fuchsia-400/20 blur-2xl"
           aria-hidden="true"
         />
-        <div className="relative max-w-2xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold tracking-wide backdrop-blur-xs">
-            <Sparkles className="h-3.5 w-3.5 text-amber-200" aria-hidden="true" />
-            Upcoming Live Experiences
-          </span>
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Discover &amp; Book Unforgettable Events
-          </h1>
-          <p className="mt-2.5 text-sm leading-relaxed text-indigo-100 sm:text-base">
-            Explore concerts, tech conferences, sports finals, and theatre shows with instant seat
-            confirmation and transparent availability.
-          </p>
+
+        <div className="relative grid items-center gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold tracking-wide backdrop-blur-xs">
+              <Sparkles className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
+              Upcoming Live Experiences
+            </span>
+            <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+              Discover &amp; Book Unforgettable{' '}
+              <span className="text-amber-300">Events</span>
+            </h1>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-indigo-100 sm:text-base">
+              Explore concerts, tech conferences, sports finals, and theatre shows with instant
+              seat confirmation and transparent availability.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() =>
+                  document.getElementById('events-catalog')?.scrollIntoView({ behavior: 'smooth' })
+                }
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-indigo-700 shadow-md shadow-indigo-950/15 transition hover:bg-indigo-50 active:scale-[0.98]"
+              >
+                <Calendar className="h-4 w-4" aria-hidden="true" />
+                Browse Events
+              </button>
+              <Link
+                to="/bookings"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/35 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-xs transition hover:bg-white/20 active:scale-[0.98]"
+              >
+                <Ticket className="h-4 w-4" aria-hidden="true" />
+                My Bookings
+              </Link>
+            </div>
+          </div>
+
+          <div className="relative hidden justify-end lg:col-span-5 lg:flex" aria-hidden="true">
+            <svg viewBox="0 0 380 210" fill="none" className="h-48 w-full max-w-[360px]">
+              <defs>
+                <linearGradient id="spot1" x1="120" y1="0" x2="180" y2="210" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#F5D0FE" stopOpacity="0.42" />
+                  <stop offset="1" stopColor="#7C3AED" stopOpacity="0" />
+                </linearGradient>
+                <linearGradient id="spot2" x1="300" y1="0" x2="230" y2="210" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#DDD6FE" stopOpacity="0.45" />
+                  <stop offset="1" stopColor="#6D28D9" stopOpacity="0" />
+                </linearGradient>
+                <linearGradient id="goldTicket" x1="80" y1="68" x2="215" y2="148" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#FDE047" />
+                  <stop offset="1" stopColor="#F59E0B" />
+                </linearGradient>
+                <linearGradient id="heroCalTop" x1="230" y1="36" x2="342" y2="74" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#7C3AED" />
+                  <stop offset="1" stopColor="#A855F7" />
+                </linearGradient>
+                <filter id="heroDrop" x="-15%" y="-15%" width="135%" height="140%">
+                  <feDropShadow dx="0" dy="10" stdDeviation="8" floodColor="#1E1B4B" floodOpacity="0.32" />
+                </filter>
+              </defs>
+
+              {/* Spotlight beams */}
+              <polygon points="105,0 142,0 218,210 64,210" fill="url(#spot1)" />
+              <polygon points="295,0 330,0 356,210 185,210" fill="url(#spot2)" />
+              <circle cx="124" cy="10" r="6" fill="#FAF5FF" fillOpacity="0.9" />
+              <circle cx="312" cy="10" r="6" fill="#FAF5FF" fillOpacity="0.9" />
+
+              {/* Subtle crowd silhouette */}
+              <path
+                d="M25 210V182C36 176 48 184 58 179C68 173 79 180 90 174C102 167 112 178 124 174C135 170 145 162 155 172C167 183 180 171 192 178C204 185 215 170 227 177C238 184 252 173 264 179C276 185 289 170 301 177C314 184 328 168 342 175C356 182 368 172 378 178V210H25Z"
+                fill="#2E1065"
+                fillOpacity="0.52"
+              />
+
+              {/* Back purple ticket stub */}
+              <g transform="rotate(-8 158 112)" filter="url(#heroDrop)">
+                <rect x="92" y="76" width="132" height="72" rx="14" fill="#6366F1" />
+              </g>
+
+              {/* Gold EVENT Ticket */}
+              <g transform="rotate(-17 152 104)" filter="url(#heroDrop)">
+                <rect x="78" y="68" width="144" height="74" rx="14" fill="url(#goldTicket)" />
+                <circle cx="78" cy="105" r="8" fill="#5B35F5" />
+                <circle cx="222" cy="105" r="8" fill="#5B35F5" />
+                <line
+                  x1="100"
+                  y1="76"
+                  x2="100"
+                  y2="134"
+                  stroke="#B45309"
+                  strokeOpacity="0.35"
+                  strokeWidth="2"
+                  strokeDasharray="4 4"
+                />
+                <text
+                  x="114"
+                  y="112"
+                  fill="#451A03"
+                  fontSize="20"
+                  fontWeight="800"
+                  letterSpacing="1"
+                  fontFamily="Plus Jakarta Sans, Inter, sans-serif"
+                >
+                  EVENT
+                </text>
+                <path
+                  d="M196 97L199 103L205 104L200 108L201 114L196 111L191 114L192 108L187 104L193 103Z"
+                  fill="#78350F"
+                />
+              </g>
+
+              {/* Tilted Calendar card */}
+              <g transform="rotate(8 286 110)" filter="url(#heroDrop)">
+                <rect x="230" y="46" width="114" height="114" rx="20" fill="#FFFFFF" />
+                <path
+                  d="M230 66C230 54.9543 238.954 46 250 46H324C335.046 46 344 54.9543 344 66V78H230V66Z"
+                  fill="url(#heroCalTop)"
+                />
+                <rect x="258" y="34" width="10" height="20" rx="5" fill="#EDE9FE" stroke="#FFFFFF" strokeWidth="2" />
+                <rect x="306" y="34" width="10" height="20" rx="5" fill="#EDE9FE" stroke="#FFFFFF" strokeWidth="2" />
+
+                {[0, 1].map((row) =>
+                  [0, 1, 2].map((col) => (
+                    <rect
+                      key={`${row}-${col}`}
+                      x={245 + col * 30}
+                      y={90 + row * 26}
+                      width="22"
+                      height="18"
+                      rx="5"
+                      fill="#EDE9FE"
+                    />
+                  )),
+                )}
+                <circle cx="301" cy="126" r="14" fill="#6D28D9" stroke="#FFFFFF" strokeWidth="2.5" />
+                <path
+                  d="M295 126L299 130L307 121"
+                  stroke="#FFFFFF"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </g>
+            </svg>
+          </div>
         </div>
       </section>
 
-      <section className="surface-card p-5 sm:p-6" aria-label="Search and filter events">
+      <section
+        id="events-catalog"
+        className="surface-card p-5 sm:p-6"
+        aria-label="Search and filter events"
+      >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <SlidersHorizontal className="h-4 w-4 text-indigo-600" aria-hidden="true" />
@@ -349,6 +491,7 @@ export function EventsPage() {
             </button>
             {CATEGORY_OPTIONS.map((cat) => {
               const active = filters.categories.includes(cat.value)
+              const CatIcon = cat.icon
               return (
                 <button
                   key={cat.value}
@@ -361,7 +504,11 @@ export function EventsPage() {
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                   }`}
                 >
-                  {active && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
+                  {active ? (
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : (
+                    <CatIcon className="h-3.5 w-3.5 text-indigo-600" aria-hidden="true" />
+                  )}
                   {cat.label}
                 </button>
               )
