@@ -91,6 +91,30 @@ def list_upcoming_events(
     return [EventResponse.model_validate(event) for event in events]
 
 
+def _parse_categories(raw_categories: list[str] | None) -> list[EventCategory] | None:
+    """Parse single, comma-separated, or repeated category query params."""
+    if not raw_categories:
+        return None
+    parsed: list[EventCategory] = []
+    seen: set[EventCategory] = set()
+    for raw in raw_categories:
+        for token in raw.split(","):
+            cleaned = token.strip().lower()
+            if not cleaned:
+                continue
+            try:
+                cat = EventCategory(cleaned)
+            except ValueError as exc:
+                raise HTTPException(
+                    status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                    detail="Invalid event category.",
+                ) from exc
+            if cat not in seen:
+                seen.add(cat)
+                parsed.append(cat)
+    return parsed or None
+
+
 @router.get(
     "/search",
     response_model=list[EventResponse],
@@ -102,22 +126,14 @@ def search_events(
     event_service: Annotated[EventService, Depends(get_event_service)],
     name: str | None = None,
     venue: str | None = None,
-    category: str | None = None,
+    category: Annotated[list[str] | None, Query()] = None,
     start_date: str | None = None,
     end_date: str | None = None,
     min_price: Annotated[Decimal | None, Query(ge=Decimal("0.00"))] = None,
     max_price: Annotated[Decimal | None, Query(ge=Decimal("0.00"))] = None,
 ) -> list[EventResponse]:
-    """Filter upcoming events by name, venue, category, date range, or price range."""
-    parsed_category: EventCategory | None = None
-    if category is not None and category.strip():
-        try:
-            parsed_category = EventCategory(category.strip().lower())
-        except ValueError as exc:
-            raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-                detail="Invalid event category.",
-            ) from exc
+    """Filter upcoming events by name, venue, categories, date range, or price range."""
+    parsed_categories = _parse_categories(category)
 
     parsed_start = _parse_date_boundary(start_date, is_end=False)
     parsed_end = _parse_date_boundary(end_date, is_end=True)
@@ -136,7 +152,7 @@ def search_events(
     events = event_service.search_upcoming_events(
         name=name,
         venue=venue,
-        category=parsed_category,
+        categories=parsed_categories,
         start_date=parsed_start,
         end_date=parsed_end,
         min_price=min_price,

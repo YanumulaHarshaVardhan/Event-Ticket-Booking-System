@@ -1,6 +1,7 @@
 import {
   CalendarRange,
   CalendarSearch,
+  Check,
   MapPin,
   RefreshCw,
   RotateCcw,
@@ -20,20 +21,23 @@ import { listUpcomingEvents, searchEvents } from '../services/eventsService'
 const INITIAL_FILTERS = {
   name: '',
   venue: '',
-  category: '',
+  categories: [],
   start_date: '',
   end_date: '',
   min_price: '',
   max_price: '',
 }
 
-const CATEGORIES = [
-  { value: '', label: 'All Categories' },
+const CATEGORY_OPTIONS = [
   { value: 'concert', label: 'Concert' },
   { value: 'conference', label: 'Conference' },
   { value: 'sports', label: 'Sports' },
   { value: 'theatre', label: 'Theatre' },
 ]
+
+function isFilterValueActive(value) {
+  return Array.isArray(value) ? value.length > 0 : String(value).trim() !== ''
+}
 
 export function EventsPage() {
   const { token } = useAuth()
@@ -52,7 +56,7 @@ export function EventsPage() {
   const abortRef = useRef(null)
 
   const hasActiveFilters = useMemo(
-    () => Object.values(filters).some((v) => String(v).trim() !== ''),
+    () => Object.values(filters).some(isFilterValueActive),
     [filters],
   )
 
@@ -66,7 +70,7 @@ export function EventsPage() {
       setLoading(true)
       setError('')
 
-      const usingSearch = Object.values(activeFilters).some((v) => String(v).trim() !== '')
+      const usingSearch = Object.values(activeFilters).some(isFilterValueActive)
       try {
         const data = usingSearch
           ? await searchEvents(token, activeFilters, { signal: controller.signal })
@@ -119,6 +123,16 @@ export function EventsPage() {
     setFilters((prev) => ({ ...prev, [field]: value }))
   }
 
+  const toggleCategory = (categoryValue) => {
+    setFilters((prev) => {
+      const exists = prev.categories.includes(categoryValue)
+      const next = exists
+        ? prev.categories.filter((item) => item !== categoryValue)
+        : [...prev.categories, categoryValue]
+      return { ...prev, categories: next }
+    })
+  }
+
   return (
     <div className="space-y-8">
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 px-6 py-10 text-white shadow-xl shadow-indigo-900/15 sm:px-10 sm:py-12">
@@ -168,17 +182,20 @@ export function EventsPage() {
           </div>
         </div>
 
-        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
+        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-3">
             <label
               htmlFor="search-name"
-              className="mb-1.5 block text-xs font-semibold text-slate-600"
+              className="mb-1.5 flex h-4 items-center text-xs font-semibold text-slate-700"
             >
               Event name
             </label>
+            <span className="mb-1 block text-[11px] font-medium text-slate-400">
+              Title or keyword
+            </span>
             <div className="relative">
               <Search
-                className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-400"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
                 aria-hidden="true"
               />
               <input
@@ -187,21 +204,24 @@ export function EventsPage() {
                 value={filters.name}
                 onChange={(e) => updateFilter('name', e.target.value)}
                 placeholder="Search event name..."
-                className="input-field pl-9"
+                className="input-field h-10 py-2 pl-9"
               />
             </div>
           </div>
 
-          <div>
+          <div className="lg:col-span-2">
             <label
               htmlFor="search-venue"
-              className="mb-1.5 block text-xs font-semibold text-slate-600"
+              className="mb-1.5 flex h-4 items-center text-xs font-semibold text-slate-700"
             >
               Venue or city
             </label>
+            <span className="mb-1 block text-[11px] font-medium text-slate-400">
+              Hall or city
+            </span>
             <div className="relative">
               <MapPin
-                className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-400"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
                 aria-hidden="true"
               />
               <input
@@ -210,17 +230,17 @@ export function EventsPage() {
                 value={filters.venue}
                 onChange={(e) => updateFilter('venue', e.target.value)}
                 placeholder="Filter by venue..."
-                className="input-field pl-9"
+                className="input-field h-10 py-2 pl-9"
               />
             </div>
           </div>
 
-          <div>
-            <span className="mb-1.5 flex items-center gap-1 text-xs font-semibold text-slate-600">
+          <div className="sm:col-span-2 lg:col-span-4">
+            <span className="mb-1.5 flex h-4 items-center gap-1.5 text-xs font-semibold text-slate-700">
               <CalendarRange className="h-3.5 w-3.5 text-indigo-500" aria-hidden="true" />
               Event date range
             </span>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-2.5">
               <div>
                 <label
                   htmlFor="filter-start-date"
@@ -234,7 +254,7 @@ export function EventsPage() {
                   aria-label="From date"
                   value={filters.start_date}
                   onChange={(e) => updateFilter('start_date', e.target.value)}
-                  className="input-field px-2.5 py-2 text-xs"
+                  className="input-field h-10 px-2.5 py-2 text-xs"
                 />
               </div>
               <div>
@@ -250,17 +270,17 @@ export function EventsPage() {
                   aria-label="To date"
                   value={filters.end_date}
                   onChange={(e) => updateFilter('end_date', e.target.value)}
-                  className="input-field px-2.5 py-2 text-xs"
+                  className="input-field h-10 px-2.5 py-2 text-xs"
                 />
               </div>
             </div>
           </div>
 
-          <div>
-            <span className="mb-1.5 block text-xs font-semibold text-slate-600">
+          <div className="sm:col-span-2 lg:col-span-3">
+            <span className="mb-1.5 flex h-4 items-center text-xs font-semibold text-slate-700">
               Ticket price range (₹)
             </span>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-2.5">
               <div>
                 <label
                   htmlFor="filter-min-price"
@@ -275,7 +295,7 @@ export function EventsPage() {
                   placeholder="Min ₹"
                   value={filters.min_price}
                   onChange={(e) => updateFilter('min_price', e.target.value)}
-                  className="input-field px-2.5 py-2 text-sm"
+                  className="input-field h-10 px-2.5 py-2 text-sm"
                 />
               </div>
               <div>
@@ -292,31 +312,61 @@ export function EventsPage() {
                   placeholder="Max ₹"
                   value={filters.max_price}
                   onChange={(e) => updateFilter('max_price', e.target.value)}
-                  className="input-field px-2.5 py-2 text-sm"
+                  className="input-field h-10 px-2.5 py-2 text-sm"
                 />
               </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
-          {CATEGORIES.map((cat) => {
-            const active = filters.category === cat.value
-            return (
-              <button
-                key={cat.value || 'all'}
-                type="button"
-                onClick={() => updateFilter('category', cat.value)}
-                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-150 ${
-                  active
-                    ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm shadow-indigo-600/20'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                {cat.label}
-              </button>
-            )
-          })}
+        <div className="mt-5 border-t border-slate-100 pt-4">
+          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs font-semibold text-slate-700">
+              Categories{' '}
+              <span className="font-normal text-slate-400">(select one or more)</span>
+            </span>
+            {filters.categories.length > 0 && (
+              <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700">
+                {filters.categories.length} selected
+              </span>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by category">
+            <button
+              type="button"
+              aria-pressed={filters.categories.length === 0}
+              onClick={() => updateFilter('categories', [])}
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-150 ${
+                filters.categories.length === 0
+                  ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm shadow-indigo-600/20'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              }`}
+            >
+              {filters.categories.length === 0 && (
+                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              All Categories
+            </button>
+            {CATEGORY_OPTIONS.map((cat) => {
+              const active = filters.categories.includes(cat.value)
+              return (
+                <button
+                  key={cat.value}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => toggleCategory(cat.value)}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-150 ${
+                    active
+                      ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm shadow-indigo-600/20'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }`}
+                >
+                  {active && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
+                  {cat.label}
+                </button>
+              )
+            })}
+          </div>
         </div>
       </section>
 

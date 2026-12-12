@@ -83,6 +83,7 @@ class FakeEventRepository(EventRepository):
         name: str | None = None,
         venue: str | None = None,
         category: EventCategory | None = None,
+        categories: list[EventCategory] | None = None,
         start_date: datetime | None = None,
         end_date: datetime | None = None,
         min_price: Decimal | None = None,
@@ -95,7 +96,10 @@ class FakeEventRepository(EventRepository):
         if venue:
             needle = venue.strip().lower()
             results = [e for e in results if needle in e.venue.lower()]
-        if category is not None:
+        if categories:
+            allowed = set(categories)
+            results = [e for e in results if e.category in allowed]
+        elif category is not None:
             results = [e for e in results if e.category == category]
         if start_date is not None:
             results = [e for e in results if e.event_datetime >= start_date]

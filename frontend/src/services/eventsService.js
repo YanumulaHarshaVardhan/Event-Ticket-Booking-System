@@ -11,6 +11,13 @@ export function listUpcomingEvents(token, { signal } = {}) {
 export function searchEvents(token, filters = {}, { signal } = {}) {
   const params = new URLSearchParams()
   Object.entries(filters).forEach(([key, value]) => {
+    if (Array.isArray(value)) {
+      const cleaned = value.map((item) => String(item).trim()).filter(Boolean)
+      if (cleaned.length > 0) {
+        params.set(key === 'categories' ? 'category' : key, cleaned.join(','))
+      }
+      return
+    }
     if (value !== undefined && value !== null && String(value).trim() !== '') {
       params.set(key, String(value).trim())
     }

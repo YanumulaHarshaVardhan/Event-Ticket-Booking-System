@@ -82,6 +82,7 @@ class EventRepository:
         name: str | None = None,
         venue: str | None = None,
         category: EventCategory | None = None,
+        categories: list[EventCategory] | None = None,
         start_date: datetime | None = None,
         end_date: datetime | None = None,
         min_price: Decimal | None = None,
@@ -96,7 +97,9 @@ class EventRepository:
         if venue and venue.strip():
             pattern = f"%{_escape_like(venue.strip())}%"
             stmt = stmt.where(Event.venue.ilike(pattern, escape="\\"))
-        if category is not None:
+        if categories:
+            stmt = stmt.where(Event.category.in_(categories))
+        elif category is not None:
             stmt = stmt.where(Event.category == category)
         if start_date is not None:
             stmt = stmt.where(Event.event_datetime >= start_date)
