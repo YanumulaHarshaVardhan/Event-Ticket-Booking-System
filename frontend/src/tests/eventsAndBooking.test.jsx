@@ -144,6 +144,22 @@ describe('EventCard, EventsPage search/filters, and BookingModal', () => {
       ),
     )
 
+    // Multi-select categories: toggle Concert + Sports, then reset with All Categories
+    await user.click(screen.getByRole('button', { name: 'Concert' }))
+    await user.click(screen.getByRole('button', { name: 'Sports' }))
+    expect(screen.getByRole('button', { name: 'Concert' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: 'Sports' })).toHaveAttribute('aria-pressed', 'true')
+    await waitFor(() =>
+      expect(
+        fetchMock.mock.calls.some(([url]) => url.includes('category=concert%2Csports')),
+      ).toBe(true),
+    )
+    await user.click(screen.getByRole('button', { name: 'All Categories' }))
+    expect(screen.getByRole('button', { name: 'All Categories' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+
     // Open booking modal, increment to 2 tickets, verify live total updates, and confirm
     await user.click(screen.getByRole('button', { name: /^book$/i }))
     await user.click(screen.getByRole('button', { name: /increase ticket quantity/i }))

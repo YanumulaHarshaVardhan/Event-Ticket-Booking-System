@@ -85,6 +85,64 @@ def test_search_events_filters_and_route_precedence() -> None:
 
 
 @pytest.mark.unit
+def test_search_events_supports_multiple_categories() -> None:
+    """GET /api/events/search accepts comma-separated or repeated category params."""
+    repo = FakeEventRepository()
+    now = datetime.now(UTC)
+
+    e_concert = repo.create(
+        event_code="EVT-M-CONCERT",
+        name="Acoustic Night",
+        venue="Bengaluru",
+        category=EventCategory.CONCERT,
+        event_datetime=now + timedelta(days=5),
+        ticket_price=Decimal("800.00"),
+        available_seats=50,
+    )
+    e_conf = repo.create(
+        event_code="EVT-M-CONF",
+        name="Tech Conf",
+        venue="Hyderabad",
+        category=EventCategory.CONFERENCE,
+        event_datetime=now + timedelta(days=6),
+        ticket_price=Decimal("1800.00"),
+        available_seats=50,
+    )
+    e_sports = repo.create(
+        event_code="EVT-M-SPORTS",
+        name="Derby Match",
+        venue="Bengaluru",
+        category=EventCategory.SPORTS,
+        event_datetime=now + timedelta(days=7),
+        ticket_price=Decimal("1200.00"),
+        available_seats=50,
+    )
+
+    for client, _, customer_token in _setup_client(repo):
+        headers = {"Authorization": f"Bearer {customer_token}"}
+
+        comma_resp = client.get("/api/events/search?category=concert,sports", headers=headers)
+        assert comma_resp.status_code == 200
+        assert [item["event_code"] for item in comma_resp.json()] == [
+            e_concert.event_code,
+            e_sports.event_code,
+        ]
+
+        repeated_resp = client.get(
+            "/api/events/search?category=concert&category=conference",
+            headers=headers,
+        )
+        assert repeated_resp.status_code == 200
+        assert [item["event_code"] for item in repeated_resp.json()] == [
+            e_concert.event_code,
+            e_conf.event_code,
+        ]
+
+        bad_resp = client.get("/api/events/search?category=concert,invalidcat", headers=headers)
+        assert bad_resp.status_code == 422
+
+
+@pytest.mark.unit
 def test_search_events_rejects_invalid_ranges() -> None:
     """GET /api/events/search rejects min_price > max_price and start_date > end_date with 422."""
     repo = FakeEventRepository()
