@@ -140,8 +140,8 @@ export function EventsPage() {
   }
 
   return (
-    <div className="space-y-8">
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#5B35F5] via-[#6D28D9] to-[#4C1D95] px-6 py-9 text-white shadow-xl shadow-indigo-900/20 sm:px-10 sm:py-11">
+    <div className="space-y-5">
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#5B35F5] via-[#6D28D9] to-[#4C1D95] px-6 py-6 text-white shadow-xl shadow-indigo-900/20 sm:px-9 sm:py-6 lg:flex lg:h-[240px] lg:items-center">
         <div
           className="pointer-events-none absolute -left-12 -top-12 h-56 w-56 rounded-full bg-white/10 blur-2xl"
           aria-hidden="true"
@@ -151,34 +151,34 @@ export function EventsPage() {
           aria-hidden="true"
         />
 
-        <div className="relative grid items-center gap-8 lg:grid-cols-12">
+        <div className="relative grid w-full items-center gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold tracking-wide backdrop-blur-xs">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold tracking-wide backdrop-blur-xs">
               <Sparkles className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
               Upcoming Live Experiences
             </span>
-            <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+            <h1 className="mt-2.5 text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
               Discover &amp; Book Unforgettable{' '}
               <span className="text-amber-300">Events</span>
             </h1>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-indigo-100 sm:text-base">
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-indigo-100">
               Explore concerts, tech conferences, sports finals, and theatre shows with instant
               seat confirmation and transparent availability.
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-4 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={() =>
                   document.getElementById('events-catalog')?.scrollIntoView({ behavior: 'smooth' })
                 }
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-indigo-700 shadow-md shadow-indigo-950/15 transition hover:bg-indigo-50 active:scale-[0.98]"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-bold text-indigo-700 shadow-md shadow-indigo-950/15 transition hover:bg-indigo-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[0.98]"
               >
                 <Calendar className="h-4 w-4" aria-hidden="true" />
                 Browse Events
               </button>
               <Link
                 to="/bookings"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/35 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-xs transition hover:bg-white/20 active:scale-[0.98]"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/35 bg-white/10 px-4 py-2 text-sm font-semibold text-white backdrop-blur-xs transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[0.98]"
               >
                 <Ticket className="h-4 w-4" aria-hidden="true" />
                 My Bookings
@@ -187,7 +187,7 @@ export function EventsPage() {
           </div>
 
           <div className="relative hidden justify-end lg:col-span-5 lg:flex" aria-hidden="true">
-            <svg viewBox="0 0 380 210" fill="none" className="h-48 w-full max-w-[360px]">
+            <svg viewBox="0 0 380 210" fill="none" className="h-44 w-full max-w-[330px]">
               <defs>
                 <linearGradient id="spot1" x1="120" y1="0" x2="180" y2="210" gradientUnits="userSpaceOnUse">
                   <stop stopColor="#F5D0FE" stopOpacity="0.42" />
@@ -299,36 +299,35 @@ export function EventsPage() {
 
       <section
         id="events-catalog"
-        className="surface-card p-5 sm:p-6"
+        className="surface-card p-4 sm:p-5"
         aria-label="Search and filter events"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-2">
             <SlidersHorizontal className="h-4 w-4 text-indigo-600" aria-hidden="true" />
-            <h2 className="text-lg font-bold text-slate-900">Find Events</h2>
+            <h2 className="text-base font-bold text-slate-900 sm:text-lg">Find Events</h2>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-100">
               {events.length} {events.length === 1 ? 'event' : 'events'} found
             </span>
-            {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={() => setFilters(INITIAL_FILTERS)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-200"
-              >
-                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                Clear filters
-              </button>
-            )}
+            <button
+              type="button"
+              disabled={!hasActiveFilters}
+              onClick={() => setFilters(INITIAL_FILTERS)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              Clear Filters
+            </button>
           </div>
         </div>
 
-        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="mt-3.5 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-3">
             <label
               htmlFor="search-name"
-              className="mb-1.5 flex h-4 items-center text-xs font-semibold text-slate-700"
+              className="mb-1 flex h-4 items-center text-xs font-semibold text-slate-700"
             >
               Event name
             </label>
@@ -346,7 +345,7 @@ export function EventsPage() {
                 value={filters.name}
                 onChange={(e) => updateFilter('name', e.target.value)}
                 placeholder="Search event name..."
-                className="input-field h-10 py-2 pl-9"
+                className="input-field h-9 py-1.5 pl-9"
               />
             </div>
           </div>
@@ -354,7 +353,7 @@ export function EventsPage() {
           <div className="lg:col-span-2">
             <label
               htmlFor="search-venue"
-              className="mb-1.5 flex h-4 items-center text-xs font-semibold text-slate-700"
+              className="mb-1 flex h-4 items-center text-xs font-semibold text-slate-700"
             >
               Venue or city
             </label>
@@ -372,17 +371,17 @@ export function EventsPage() {
                 value={filters.venue}
                 onChange={(e) => updateFilter('venue', e.target.value)}
                 placeholder="Filter by venue..."
-                className="input-field h-10 py-2 pl-9"
+                className="input-field h-9 py-1.5 pl-9"
               />
             </div>
           </div>
 
           <div className="sm:col-span-2 lg:col-span-4">
-            <span className="mb-1.5 flex h-4 items-center gap-1.5 text-xs font-semibold text-slate-700">
+            <span className="mb-1 flex h-4 items-center gap-1.5 text-xs font-semibold text-slate-700">
               <CalendarRange className="h-3.5 w-3.5 text-indigo-500" aria-hidden="true" />
               Event date range
             </span>
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2">
               <div>
                 <label
                   htmlFor="filter-start-date"
@@ -396,7 +395,7 @@ export function EventsPage() {
                   aria-label="From date"
                   value={filters.start_date}
                   onChange={(e) => updateFilter('start_date', e.target.value)}
-                  className="input-field h-10 px-2.5 py-2 text-xs"
+                  className="input-field h-9 px-2.5 py-1.5 text-xs"
                 />
               </div>
               <div>
@@ -412,17 +411,17 @@ export function EventsPage() {
                   aria-label="To date"
                   value={filters.end_date}
                   onChange={(e) => updateFilter('end_date', e.target.value)}
-                  className="input-field h-10 px-2.5 py-2 text-xs"
+                  className="input-field h-9 px-2.5 py-1.5 text-xs"
                 />
               </div>
             </div>
           </div>
 
           <div className="sm:col-span-2 lg:col-span-3">
-            <span className="mb-1.5 flex h-4 items-center text-xs font-semibold text-slate-700">
+            <span className="mb-1 flex h-4 items-center text-xs font-semibold text-slate-700">
               Ticket price range (₹)
             </span>
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-2 gap-2">
               <div>
                 <label
                   htmlFor="filter-min-price"
@@ -437,7 +436,7 @@ export function EventsPage() {
                   placeholder="Min ₹"
                   value={filters.min_price}
                   onChange={(e) => updateFilter('min_price', e.target.value)}
-                  className="input-field h-10 px-2.5 py-2 text-sm"
+                  className="input-field h-9 px-2.5 py-1.5 text-sm"
                 />
               </div>
               <div>
@@ -454,15 +453,15 @@ export function EventsPage() {
                   placeholder="Max ₹"
                   value={filters.max_price}
                   onChange={(e) => updateFilter('max_price', e.target.value)}
-                  className="input-field h-10 px-2.5 py-2 text-sm"
+                  className="input-field h-9 px-2.5 py-1.5 text-sm"
                 />
               </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-5 border-t border-slate-100 pt-4">
-          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="mt-3.5 border-t border-slate-100 pt-3.5">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold text-slate-700">
               Categories{' '}
               <span className="font-normal text-slate-400">(select one or more)</span>
@@ -478,7 +477,7 @@ export function EventsPage() {
               type="button"
               aria-pressed={filters.categories.length === 0}
               onClick={() => updateFilter('categories', [])}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-150 ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 ${
                 filters.categories.length === 0
                   ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm shadow-indigo-600/20'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -498,7 +497,7 @@ export function EventsPage() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => toggleCategory(cat.value)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-150 ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 ${
                     active
                       ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm shadow-indigo-600/20'
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -519,11 +518,13 @@ export function EventsPage() {
 
       {loading ? (
         <div
-          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+          role="status"
+          aria-busy="true"
+          className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
           aria-label="Loading events"
         >
           {[1, 2, 3].map((n) => (
-            <div key={n} className="surface-card h-72 animate-pulse bg-slate-100" />
+            <div key={n} className="surface-card h-64 animate-pulse bg-slate-100" />
           ))}
         </div>
       ) : error ? (

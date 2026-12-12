@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<testsuites name="vitest tests" tests="9" failures="0" errors="0" time="8.8315677">
-    <testsuite name="src/tests/authPages.test.jsx" timestamp="2026-12-12T13:50:40.680Z" hostname="HP" tests="4" failures="0" errors="0" skipped="0" time="3.217771">
-        <testcase classname="src/tests/authPages.test.jsx" name="Authentication pages and route protection &gt; validates registration fields and omits confirmPassword when calling /api/auth/register" time="2.2882104">
+<testsuites name="vitest tests" tests="9" failures="0" errors="0" time="8.8438522">
+    <testsuite name="src/tests/authPages.test.jsx" timestamp="2026-12-12T13:56:24.816Z" hostname="HP" tests="4" failures="0" errors="0" skipped="0" time="3.1590797">
+        <testcase classname="src/tests/authPages.test.jsx" name="Authentication pages and route protection &gt; validates registration fields and omits confirmPassword when calling /api/auth/register" time="2.2898876">
         </testcase>
-        <testcase classname="src/tests/authPages.test.jsx" name="Authentication pages and route protection &gt; shows invalid credentials feedback on login failure and signs in valid customer" time="0.8373219">
+        <testcase classname="src/tests/authPages.test.jsx" name="Authentication pages and route protection &gt; shows invalid credentials feedback on login failure and signs in valid customer" time="0.7790251">
         </testcase>
-        <testcase classname="src/tests/authPages.test.jsx" name="Authentication pages and route protection &gt; redirects unauthenticated users to login and blocks customers from /admin" time="0.0623779">
+        <testcase classname="src/tests/authPages.test.jsx" name="Authentication pages and route protection &gt; redirects unauthenticated users to login and blocks customers from /admin" time="0.0552291">
         </testcase>
-        <testcase classname="src/tests/authPages.test.jsx" name="Authentication pages and route protection &gt; clears expired token on 401 response and displays session-expired notice" time="0.0240068">
-        </testcase>
-    </testsuite>
-    <testsuite name="src/tests/eventsAndBooking.test.jsx" timestamp="2026-12-12T13:50:40.683Z" hostname="HP" tests="3" failures="0" errors="0" skipped="0" time="2.9019232">
-        <testcase classname="src/tests/eventsAndBooking.test.jsx" name="EventCard, EventsPage search/filters, and BookingModal &gt; disables Book button for sold-out and already-started events" time="0.4184325">
-        </testcase>
-        <testcase classname="src/tests/eventsAndBooking.test.jsx" name="EventCard, EventsPage search/filters, and BookingModal &gt; loads events, supports search/category filtering, and handles booking + confirmation" time="2.0971721">
-        </testcase>
-        <testcase classname="src/tests/eventsAndBooking.test.jsx" name="EventCard, EventsPage search/filters, and BookingModal &gt; shows API error state with retry action when loading events fails" time="0.3816112">
+        <testcase classname="src/tests/authPages.test.jsx" name="Authentication pages and route protection &gt; clears expired token on 401 response and displays session-expired notice" time="0.0305169">
         </testcase>
     </testsuite>
-    <testsuite name="src/tests/myBookingsAndAdmin.test.jsx" timestamp="2026-12-12T13:50:40.684Z" hostname="HP" tests="2" failures="0" errors="0" skipped="0" time="2.7118735">
-        <testcase classname="src/tests/myBookingsAndAdmin.test.jsx" name="MyBookingsPage and AdminDashboard &gt; renders booking history and cancels a confirmed booking via confirmation dialog" time="0.7178535">
+    <testsuite name="src/tests/eventsAndBooking.test.jsx" timestamp="2026-12-12T13:56:24.818Z" hostname="HP" tests="3" failures="0" errors="0" skipped="0" time="2.8940933">
+        <testcase classname="src/tests/eventsAndBooking.test.jsx" name="EventCard, EventsPage search/filters, and BookingModal &gt; disables Book button for sold-out and already-started events" time="0.3867207">
         </testcase>
-        <testcase classname="src/tests/myBookingsAndAdmin.test.jsx" name="MyBookingsPage and AdminDashboard &gt; allows admin to create an event, add seats, and delete with confirmation" time="1.9891599">
+        <testcase classname="src/tests/eventsAndBooking.test.jsx" name="EventCard, EventsPage search/filters, and BookingModal &gt; loads events, supports search/category filtering, and handles booking + confirmation" time="2.0749865">
+        </testcase>
+        <testcase classname="src/tests/eventsAndBooking.test.jsx" name="EventCard, EventsPage search/filters, and BookingModal &gt; shows API error state with retry action when loading events fails" time="0.4286524">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/myBookingsAndAdmin.test.jsx" timestamp="2026-12-12T13:56:24.819Z" hostname="HP" tests="2" failures="0" errors="0" skipped="0" time="2.7906792">
+        <testcase classname="src/tests/myBookingsAndAdmin.test.jsx" name="MyBookingsPage and AdminDashboard &gt; renders booking history and cancels a confirmed booking via confirmation dialog" time="0.6918676">
+        </testcase>
+        <testcase classname="src/tests/myBookingsAndAdmin.test.jsx" name="MyBookingsPage and AdminDashboard &gt; allows admin to create an event, add seats, and delete with confirmation" time="2.0958153">
         </testcase>
     </testsuite>
 </testsuites>

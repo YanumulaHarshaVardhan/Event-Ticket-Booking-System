@@ -4,7 +4,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
 
 function navLinkClass({ isActive }) {
-  return `inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold transition-all duration-150 ${
+  return `inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 ${
     isActive
       ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200/80'
       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -36,7 +36,7 @@ export function Navbar() {
             <span className="block text-lg font-extrabold tracking-tight text-slate-900">
               Eventora
             </span>
-            <span className="hidden text-[11px] font-medium tracking-wide text-slate-500 sm:block">
+            <span className="hidden text-[11px] font-medium tracking-wide text-slate-500 lg:block">
               Discover. Book. Experience.
             </span>
           </div>
@@ -82,7 +82,7 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 active:scale-[0.98]"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 active:scale-[0.98]"
                 >
                   <LogOut className="h-4 w-4" aria-hidden="true" />
                   Logout
@@ -103,7 +103,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="rounded-xl p-2 text-slate-600 hover:bg-slate-100 md:hidden"
+          className="rounded-xl p-2 text-slate-600 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 md:hidden"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label="Toggle navigation menu"
