@@ -140,3 +140,22 @@ def test_settings_rejects_non_postgres_and_matching_test_db_and_bad_cors() -> No
         allowed_cors_origins="",
     )
     assert empty_cors.allowed_cors_origins == []
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "raw_url",
+    [
+        "postgres://user:pass@host:5432/db",
+        "postgresql://user:pass@host:5432/db",
+        "postgresql+psycopg://user:pass@host:5432/db",
+    ],
+)
+def test_settings_normalizes_postgres_schemes_to_psycopg(raw_url: str) -> None:
+    """Settings normalizes Render/Heroku postgres:// and postgresql:// URLs to psycopg v3."""
+    settings = Settings(
+        _env_file=None,
+        database_url=raw_url,
+        jwt_secret_key="x" * 40,
+    )
+    assert settings.database_url == "postgresql+psycopg://user:pass@host:5432/db"
