@@ -1,6 +1,7 @@
-import { AlertCircle, Eye, EyeOff, LogIn } from 'lucide-react'
+import { AlertCircle, Eye, EyeOff, Lock, LogIn, Mail } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { AuthSplitShell } from '../components/auth/AuthSplitShell'
 import { useAuth } from '../hooks/useAuth'
 
 export function LoginPage() {
@@ -41,42 +42,39 @@ export function LoginPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md py-8">
-      <div className="surface-card overflow-hidden">
-        <div className="bg-gradient-to-r from-indigo-600 to-violet-600 px-8 py-6 text-center text-white">
-          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-xs">
-            <LogIn className="h-6 w-6" aria-hidden="true" />
-          </span>
-          <h1 className="mt-3 text-2xl font-extrabold tracking-tight">Sign in to Eventora</h1>
-          <p className="mt-1 text-sm text-indigo-100">
-            Access upcoming events, bookings, and reservations.
-          </p>
+    <AuthSplitShell
+      icon={<LogIn className="h-5 w-5" aria-hidden="true" />}
+      title="Sign in to Eventora"
+      subtitle="Access upcoming events, bookings, and reservations."
+    >
+      {registeredMessage && (
+        <div
+          role="status"
+          className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800"
+        >
+          {registeredMessage}
         </div>
-        <div className="p-8">
+      )}
 
-        {registeredMessage && (
-          <div
-            role="status"
-            className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800"
-          >
-            {registeredMessage}
-          </div>
-        )}
+      {sessionExpiredMessage && (
+        <div
+          role="alert"
+          className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"
+        >
+          {sessionExpiredMessage}
+        </div>
+      )}
 
-        {sessionExpiredMessage && (
-          <div
-            role="alert"
-            className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"
-          >
-            {sessionExpiredMessage}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
-          <div>
-            <label htmlFor="login-email" className="block text-sm font-medium text-slate-700">
-              Email address
-            </label>
+      <form onSubmit={handleSubmit} className="mt-7 space-y-4" noValidate>
+        <div>
+          <label htmlFor="login-email" className="block text-xs font-semibold text-slate-700">
+            Email address
+          </label>
+          <div className="relative mt-1.5">
+            <Mail
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+              aria-hidden="true"
+            />
             <input
               id="login-email"
               type="email"
@@ -87,61 +85,64 @@ export function LoginPage() {
                 setEmail(e.target.value)
               }}
               placeholder="you@example.com"
-              className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/90 pl-10 pr-3.5 text-sm text-slate-900 transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10 focus:outline-none"
             />
           </div>
-
-          <div>
-            <label htmlFor="login-password" className="block text-sm font-medium text-slate-700">
-              Password
-            </label>
-            <div className="relative mt-1">
-              <input
-                id="login-password"
-                type={showPassword ? 'text' : 'password'}
-                autoComplete="current-password"
-                value={password}
-                onChange={(e) => {
-                  setError('')
-                  setPassword(e.target.value)
-                }}
-                placeholder="Enter your password"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 pr-10 text-sm focus:border-indigo-500 focus:outline-none"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((prev) => !prev)}
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute inset-y-0 right-0 flex items-center px-3 text-slate-500 hover:text-slate-800"
-              >
-                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-              </button>
-            </div>
-          </div>
-
-          {error && (
-            <div
-              role="alert"
-              className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700"
-            >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>{error}</span>
-            </div>
-          )}
-
-          <button type="submit" disabled={isSubmitting} className="btn-primary w-full">
-            {isSubmitting ? 'Signing in...' : 'Sign In'}
-          </button>
-        </form>
-
-        <p className="mt-6 text-center text-sm text-slate-600">
-          Don&apos;t have an account?{' '}
-          <Link to="/register" className="font-semibold text-indigo-600 hover:text-indigo-700">
-            Create an account
-          </Link>
-        </p>
         </div>
-      </div>
-    </div>
+
+        <div>
+          <label htmlFor="login-password" className="block text-xs font-semibold text-slate-700">
+            Password
+          </label>
+          <div className="relative mt-1.5">
+            <Lock
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+              aria-hidden="true"
+            />
+            <input
+              id="login-password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => {
+                setError('')
+                setPassword(e.target.value)
+              }}
+              placeholder="Enter your password"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/90 pl-10 pr-10 text-sm text-slate-900 transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10 focus:outline-none"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              className="absolute inset-y-0 right-0 flex items-center px-3 text-slate-400 hover:text-slate-700"
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          </div>
+        </div>
+
+        {error && (
+          <div
+            role="alert"
+            className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+          >
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{error}</span>
+          </div>
+        )}
+
+        <button type="submit" disabled={isSubmitting} className="btn-primary h-11 w-full">
+          {isSubmitting ? 'Signing in...' : 'Sign In'}
+        </button>
+      </form>
+
+      <p className="mt-7 text-center text-sm text-slate-600">
+        Don&apos;t have an account?{' '}
+        <Link to="/register" className="font-semibold text-indigo-600 hover:text-indigo-700">
+          Create an account
+        </Link>
+      </p>
+    </AuthSplitShell>
   )
 }
