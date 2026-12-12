@@ -132,6 +132,8 @@ describe('EventCard, EventsPage search/filters, and BookingModal', () => {
     )
 
     expect(await screen.findByText('Indie Rock Festival')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /browse events/i })).toBeInTheDocument()
+    expect(screen.getAllByTestId('event-thumbnail').length).toBeGreaterThan(0)
     expect(screen.getByText('Event date range')).toBeInTheDocument()
     expect(screen.getByLabelText('From date')).toBeInTheDocument()
     expect(screen.getByLabelText('To date')).toBeInTheDocument()
