@@ -83,6 +83,7 @@ describe('Authentication pages and route protection', () => {
     })
 
     renderWithRouter(['/login'])
+    expect(screen.getByText(/book & manage events easily/i)).toBeInTheDocument()
     await user.type(screen.getByLabelText(/email address/i), 'cust@example.com')
     await user.type(screen.getByLabelText(/^password$/i), 'WrongPass123!')
     await user.click(screen.getByRole('button', { name: /sign in/i }))
