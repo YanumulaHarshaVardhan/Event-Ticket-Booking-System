@@ -137,6 +137,7 @@ describe('EventCard, EventsPage search/filters, and BookingModal', () => {
     expect(screen.getByText('Event date range')).toBeInTheDocument()
     expect(screen.getByLabelText('From date')).toBeInTheDocument()
     expect(screen.getByLabelText('To date')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /clear filters/i })).toBeDisabled()
 
     // Search input calls /api/events/search
     await user.type(screen.getByPlaceholderText(/search event name/i), 'Indie')
@@ -146,7 +147,7 @@ describe('EventCard, EventsPage search/filters, and BookingModal', () => {
       ),
     )
 
-    // Multi-select categories: toggle Concert + Sports, then reset with All Categories
+    // Multi-select categories: toggle Concert + Sports, then reset everything with Clear Filters
     await user.click(screen.getByRole('button', { name: 'Concert' }))
     await user.click(screen.getByRole('button', { name: 'Sports' }))
     expect(screen.getByRole('button', { name: 'Concert' })).toHaveAttribute('aria-pressed', 'true')
@@ -156,7 +157,10 @@ describe('EventCard, EventsPage search/filters, and BookingModal', () => {
         fetchMock.mock.calls.some(([url]) => url.includes('category=concert%2Csports')),
       ).toBe(true),
     )
-    await user.click(screen.getByRole('button', { name: 'All Categories' }))
+    const clearBtn = screen.getByRole('button', { name: /clear filters/i })
+    expect(clearBtn).toBeEnabled()
+    await user.click(clearBtn)
+    expect(screen.getByPlaceholderText(/search event name/i)).toHaveValue('')
     expect(screen.getByRole('button', { name: 'All Categories' })).toHaveAttribute(
       'aria-pressed',
       'true',
