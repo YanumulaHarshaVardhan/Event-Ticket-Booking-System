@@ -36,15 +36,20 @@ class Settings(BaseSettings):
         default_factory=lambda: ["http://localhost:5173"],
         validation_alias=AliasChoices("ALLOWED_CORS_ORIGINS", "CORS_ORIGINS"),
     )
+    frontend_dist_dir: str | None = None
 
     @field_validator("database_url", "test_database_url")
     @classmethod
     def validate_postgres_url(cls, value: str | None) -> str | None:
-        """Ensure configured database URLs target PostgreSQL."""
+        """Ensure configured database URLs target PostgreSQL and use psycopg v3."""
         if value is None:
             return None
         cleaned = value.strip()
-        if not cleaned.startswith(("postgresql://", "postgresql+psycopg://")):
+        if cleaned.startswith("postgres://"):
+            return "postgresql+psycopg://" + cleaned[len("postgres://") :]
+        if cleaned.startswith("postgresql://"):
+            return "postgresql+psycopg://" + cleaned[len("postgresql://") :]
+        if not cleaned.startswith("postgresql+psycopg://"):
             raise ValueError("Database URL must use a PostgreSQL scheme (postgresql+psycopg://).")
         return cleaned
 

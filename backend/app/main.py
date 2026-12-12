@@ -1,7 +1,11 @@
-"""FastAPI application factory and operational health check."""
+"""FastAPI application factory, operational health check, and optional SPA hosting."""
 
-from fastapi import FastAPI
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.core.config import Settings, get_settings
 from app.core.exceptions import register_exception_handlers
@@ -11,7 +15,46 @@ from app.routers.bookings import router as bookings_router
 from app.routers.events import router as events_router
 
 
-def create_app(settings_override: Settings | None = None) -> FastAPI:
+def _resolve_frontend_dist(
+    explicit_dir: Path | str | None,
+    settings: Settings,
+) -> Path | None:
+    """Locate a built React dist directory when combined single-URL hosting is configured."""
+    target = explicit_dir if explicit_dir is not None else settings.frontend_dist_dir
+    if not target:
+        return None
+
+    resolved = Path(target).resolve()
+    if (resolved / "index.html").is_file():
+        return resolved
+    return None
+
+
+def _mount_spa(application: FastAPI, dist_dir: Path) -> None:
+    """Serve static frontend assets and SPA client-side routes without shadowing API paths."""
+    assets_dir = dist_dir / "assets"
+    if assets_dir.is_dir():
+        application.mount("/assets", StaticFiles(directory=str(assets_dir)), name="frontend-assets")
+
+    index_file = dist_dir / "index.html"
+
+    @application.get("/{full_path:path}", include_in_schema=False)
+    def serve_spa(full_path: str) -> FileResponse:
+        if full_path == "api" or full_path.startswith("api/"):
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Not Found")
+
+        if full_path:
+            target = (dist_dir / full_path).resolve()
+            if target.is_relative_to(dist_dir) and target.is_file():
+                return FileResponse(target)
+
+        return FileResponse(index_file)
+
+
+def create_app(
+    settings_override: Settings | None = None,
+    frontend_dist_dir: Path | str | None = None,
+) -> FastAPI:
     """Create and configure the FastAPI application instance."""
     settings = settings_override or get_settings()
     configure_logging(settings.log_level)
@@ -42,6 +85,11 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
     def health_check() -> dict[str, str]:
         """Return basic application liveness status without sensitive metadata."""
         return {"status": "ok"}
+
+    dist_dir = _resolve_frontend_dist(frontend_dist_dir, settings)
+    if dist_dir is not None:
+        _mount_spa(application, dist_dir)
+        logger.info("Combined SPA hosting enabled", extra={"event": "app.spa_mounted"})
 
     logger.info("Application initialized", extra={"event": "app.startup"})
     return application
