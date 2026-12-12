@@ -1,4 +1,13 @@
-import { CalendarSearch, RefreshCw, RotateCcw, Search, Sparkles } from 'lucide-react'
+import {
+  CalendarRange,
+  CalendarSearch,
+  MapPin,
+  RefreshCw,
+  RotateCcw,
+  Search,
+  SlidersHorizontal,
+  Sparkles,
+} from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { BookingConfirmationModal } from '../components/bookings/BookingConfirmationModal'
@@ -112,34 +121,45 @@ export function EventsPage() {
 
   return (
     <div className="space-y-8">
-      <section className="overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-indigo-700 to-violet-700 px-6 py-10 text-white shadow-lg sm:px-10">
-        <div className="max-w-2xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold tracking-wide">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 px-6 py-10 text-white shadow-xl shadow-indigo-900/15 sm:px-10 sm:py-12">
+        <div
+          className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-white/10 blur-2xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -bottom-16 right-24 h-48 w-48 rounded-full bg-fuchsia-400/20 blur-2xl"
+          aria-hidden="true"
+        />
+        <div className="relative max-w-2xl">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold tracking-wide backdrop-blur-xs">
+            <Sparkles className="h-3.5 w-3.5 text-amber-200" aria-hidden="true" />
             Upcoming Live Experiences
           </span>
           <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
             Discover &amp; Book Unforgettable Events
           </h1>
-          <p className="mt-2 text-sm text-indigo-100 sm:text-base">
+          <p className="mt-2.5 text-sm leading-relaxed text-indigo-100 sm:text-base">
             Explore concerts, tech conferences, sports finals, and theatre shows with instant seat
-            confirmation.
+            confirmation and transparent availability.
           </p>
         </div>
       </section>
 
       <section className="surface-card p-5 sm:p-6" aria-label="Search and filter events">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg font-bold text-slate-900">Find Events</h2>
+          <div className="flex items-center gap-2">
+            <SlidersHorizontal className="h-4 w-4 text-indigo-600" aria-hidden="true" />
+            <h2 className="text-lg font-bold text-slate-900">Find Events</h2>
+          </div>
           <div className="flex items-center gap-3">
-            <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+            <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-100">
               {events.length} {events.length === 1 ? 'event' : 'events'} found
             </span>
             {hasActiveFilters && (
               <button
                 type="button"
                 onClick={() => setFilters(INITIAL_FILTERS)}
-                className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold text-indigo-600 hover:bg-indigo-50"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-200"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Clear filters
@@ -148,101 +168,138 @@ export function EventsPage() {
           </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="relative">
-            <label htmlFor="search-name" className="sr-only">
-              Search by event name
+        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <label
+              htmlFor="search-name"
+              className="mb-1.5 block text-xs font-semibold text-slate-600"
+            >
+              Event name
             </label>
-            <Search
-              className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400"
-              aria-hidden="true"
-            />
-            <input
-              id="search-name"
-              type="search"
-              value={filters.name}
-              onChange={(e) => updateFilter('name', e.target.value)}
-              placeholder="Search event name..."
-              className="w-full rounded-xl border border-slate-300 py-2 pl-9 pr-3 text-sm focus:border-indigo-500 focus:outline-none"
-            />
+            <div className="relative">
+              <Search
+                className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-400"
+                aria-hidden="true"
+              />
+              <input
+                id="search-name"
+                type="search"
+                value={filters.name}
+                onChange={(e) => updateFilter('name', e.target.value)}
+                placeholder="Search event name..."
+                className="input-field pl-9"
+              />
+            </div>
           </div>
 
           <div>
-            <label htmlFor="search-venue" className="sr-only">
-              Filter by venue
+            <label
+              htmlFor="search-venue"
+              className="mb-1.5 block text-xs font-semibold text-slate-600"
+            >
+              Venue or city
             </label>
-            <input
-              id="search-venue"
-              type="search"
-              value={filters.venue}
-              onChange={(e) => updateFilter('venue', e.target.value)}
-              placeholder="Filter by venue..."
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
-            />
-          </div>
-
-          <div className="grid grid-cols-2 gap-2">
-            <div>
-              <label htmlFor="filter-start-date" className="sr-only">
-                Start date
-              </label>
-              <input
-                id="filter-start-date"
-                type="date"
-                aria-label="Start date"
-                value={filters.start_date}
-                onChange={(e) => updateFilter('start_date', e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs focus:border-indigo-500 focus:outline-none"
+            <div className="relative">
+              <MapPin
+                className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-400"
+                aria-hidden="true"
               />
-            </div>
-            <div>
-              <label htmlFor="filter-end-date" className="sr-only">
-                End date
-              </label>
               <input
-                id="filter-end-date"
-                type="date"
-                aria-label="End date"
-                value={filters.end_date}
-                onChange={(e) => updateFilter('end_date', e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs focus:border-indigo-500 focus:outline-none"
+                id="search-venue"
+                type="search"
+                value={filters.venue}
+                onChange={(e) => updateFilter('venue', e.target.value)}
+                placeholder="Filter by venue..."
+                className="input-field pl-9"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
-            <div>
-              <label htmlFor="filter-min-price" className="sr-only">
-                Minimum price
-              </label>
-              <input
-                id="filter-min-price"
-                type="number"
-                min={0}
-                placeholder="Min ₹"
-                value={filters.min_price}
-                onChange={(e) => updateFilter('min_price', e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-sm focus:border-indigo-500 focus:outline-none"
-              />
+          <div>
+            <span className="mb-1.5 flex items-center gap-1 text-xs font-semibold text-slate-600">
+              <CalendarRange className="h-3.5 w-3.5 text-indigo-500" aria-hidden="true" />
+              Event date range
+            </span>
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <label
+                  htmlFor="filter-start-date"
+                  className="mb-1 block text-[11px] font-medium text-slate-500"
+                >
+                  From date
+                </label>
+                <input
+                  id="filter-start-date"
+                  type="date"
+                  aria-label="From date"
+                  value={filters.start_date}
+                  onChange={(e) => updateFilter('start_date', e.target.value)}
+                  className="input-field px-2.5 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="filter-end-date"
+                  className="mb-1 block text-[11px] font-medium text-slate-500"
+                >
+                  To date
+                </label>
+                <input
+                  id="filter-end-date"
+                  type="date"
+                  aria-label="To date"
+                  value={filters.end_date}
+                  onChange={(e) => updateFilter('end_date', e.target.value)}
+                  className="input-field px-2.5 py-2 text-xs"
+                />
+              </div>
             </div>
-            <div>
-              <label htmlFor="filter-max-price" className="sr-only">
-                Maximum price
-              </label>
-              <input
-                id="filter-max-price"
-                type="number"
-                min={0}
-                placeholder="Max ₹"
-                value={filters.max_price}
-                onChange={(e) => updateFilter('max_price', e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-sm focus:border-indigo-500 focus:outline-none"
-              />
+          </div>
+
+          <div>
+            <span className="mb-1.5 block text-xs font-semibold text-slate-600">
+              Ticket price range (₹)
+            </span>
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <label
+                  htmlFor="filter-min-price"
+                  className="mb-1 block text-[11px] font-medium text-slate-500"
+                >
+                  Min price
+                </label>
+                <input
+                  id="filter-min-price"
+                  type="number"
+                  min={0}
+                  placeholder="Min ₹"
+                  value={filters.min_price}
+                  onChange={(e) => updateFilter('min_price', e.target.value)}
+                  className="input-field px-2.5 py-2 text-sm"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="filter-max-price"
+                  className="mb-1 block text-[11px] font-medium text-slate-500"
+                >
+                  Max price
+                </label>
+                <input
+                  id="filter-max-price"
+                  type="number"
+                  min={0}
+                  placeholder="Max ₹"
+                  value={filters.max_price}
+                  onChange={(e) => updateFilter('max_price', e.target.value)}
+                  className="input-field px-2.5 py-2 text-sm"
+                />
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+        <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
           {CATEGORIES.map((cat) => {
             const active = filters.category === cat.value
             return (
@@ -250,9 +307,9 @@ export function EventsPage() {
                 key={cat.value || 'all'}
                 type="button"
                 onClick={() => updateFilter('category', cat.value)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-150 ${
                   active
-                    ? 'bg-indigo-600 text-white shadow-xs'
+                    ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm shadow-indigo-600/20'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >

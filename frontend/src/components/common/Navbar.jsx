@@ -4,9 +4,9 @@ import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
 
 function navLinkClass({ isActive }) {
-  return `inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
+  return `inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold transition-all duration-150 ${
     isActive
-      ? 'bg-indigo-50 text-indigo-700'
+      ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200/80'
       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
   }`
 }
@@ -23,24 +23,26 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <Link
           to={isAuthenticated ? '/events' : '/login'}
-          className="flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+          className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-sm">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-600/20 transition-transform duration-150 group-hover:scale-105">
             <Calendar className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <span className="block text-lg font-bold tracking-tight text-slate-900">Eventora</span>
-            <span className="hidden text-[11px] font-medium text-slate-500 sm:block">
+            <span className="block text-lg font-extrabold tracking-tight text-slate-900">
+              Eventora
+            </span>
+            <span className="hidden text-[11px] font-medium tracking-wide text-slate-500 sm:block">
               Discover. Book. Experience.
             </span>
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-2 md:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-1.5 md:flex" aria-label="Primary navigation">
           {isAuthenticated ? (
             <>
               <NavLink to="/events" className={navLinkClass}>
@@ -57,20 +59,30 @@ export function Navbar() {
                   Admin Dashboard
                 </NavLink>
               )}
-              <div className="ml-2 flex items-center gap-3 border-l border-slate-200 pl-4">
-                <div className="flex items-center gap-2 text-xs">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-100 text-indigo-700">
+              <div className="ml-3 flex items-center gap-3 border-l border-slate-200 pl-4">
+                <div className="flex items-center gap-2.5 rounded-full bg-slate-50 py-1 pl-1.5 pr-3 ring-1 ring-slate-200/80">
+                  <span
+                    className={`flex h-7 w-7 items-center justify-center rounded-full ${
+                      isAdmin ? 'bg-violet-100 text-violet-700' : 'bg-indigo-100 text-indigo-700'
+                    }`}
+                  >
                     <UserIcon className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
-                  <div>
-                    <p className="font-semibold text-slate-800">{user?.name}</p>
-                    <p className="text-[11px] text-slate-500">{user?.role}</p>
+                  <div className="leading-tight">
+                    <p className="text-xs font-semibold text-slate-900">{user?.name}</p>
+                    <p
+                      className={`text-[10px] font-bold uppercase tracking-wider ${
+                        isAdmin ? 'text-violet-700' : 'text-indigo-600'
+                      }`}
+                    >
+                      {user?.role}
+                    </p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 active:scale-[0.98]"
                 >
                   <LogOut className="h-4 w-4" aria-hidden="true" />
                   Logout
@@ -91,7 +103,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 md:hidden"
+          className="rounded-xl p-2 text-slate-600 hover:bg-slate-100 md:hidden"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label="Toggle navigation menu"
@@ -108,7 +120,7 @@ export function Navbar() {
           <div className="flex flex-col gap-1.5">
             {isAuthenticated ? (
               <>
-                <div className="mb-2 rounded-xl bg-slate-50 px-3 py-2 text-xs">
+                <div className="mb-2 rounded-xl bg-slate-50 px-3.5 py-2.5 text-xs ring-1 ring-slate-200/70">
                   <p className="font-semibold text-slate-900">{user?.name}</p>
                   <p className="text-slate-500">
                     {user?.email} · {user?.role}
@@ -140,7 +152,7 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="mt-1 inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-left text-sm font-medium text-red-600 hover:bg-red-50"
+                  className="mt-1 inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-left text-sm font-semibold text-red-600 hover:bg-red-50"
                 >
                   <LogOut className="h-4 w-4" aria-hidden="true" />
                   Logout

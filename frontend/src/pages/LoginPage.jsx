@@ -42,16 +42,17 @@ export function LoginPage() {
 
   return (
     <div className="mx-auto max-w-md py-8">
-      <div className="surface-card p-8">
-        <div className="text-center">
-          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+      <div className="surface-card overflow-hidden">
+        <div className="bg-gradient-to-r from-indigo-600 to-violet-600 px-8 py-6 text-center text-white">
+          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-xs">
             <LogIn className="h-6 w-6" aria-hidden="true" />
           </span>
-          <h1 className="mt-4 text-2xl font-bold text-slate-900">Sign in to Eventora</h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <h1 className="mt-3 text-2xl font-extrabold tracking-tight">Sign in to Eventora</h1>
+          <p className="mt-1 text-sm text-indigo-100">
             Access upcoming events, bookings, and reservations.
           </p>
         </div>
+        <div className="p-8">
 
         {registeredMessage && (
           <div
@@ -139,6 +140,7 @@ export function LoginPage() {
             Create an account
           </Link>
         </p>
+        </div>
       </div>
     </div>
   )

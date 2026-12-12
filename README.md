@@ -2,6 +2,12 @@
 
 A full-stack **Event Ticket Booking System** built with **FastAPI**, **SQLAlchemy 2.x**, **PostgreSQL**, **React**, **Vite**, and **Tailwind CSS** using **Red-Green-Refactor Test-Driven Development (TDD)** for the Incubyte TDD Kata assessment.
 
+## Live Deployment
+
+- **Combined Full-Stack App (Frontend + API)**: https://eventora-app-erfn.onrender.com
+- **Interactive API Docs (Swagger UI)**: https://eventora-app-erfn.onrender.com/docs
+- **Health Check**: https://eventora-app-erfn.onrender.com/health
+
 ---
 
 ## Project Overview & Features
@@ -9,7 +15,7 @@ A full-stack **Event Ticket Booking System** built with **FastAPI**, **SQLAlchem
 ### Customer Functionality
 - Register a new customer account (`CUSTOMER` role enforced) and sign in with JWT authentication.
 - Browse all upcoming events sorted chronologically (including sold-out visibility with disabled booking).
-- Search and filter upcoming events by name, venue, category (`concert`, `conference`, `sports`, `theatre`), date range, and price range.
+- Search and filter upcoming events by name, venue, category (`concert`, `conference`, `sports`, `theatre`), labeled date range (`From date` / `To date`), and price range.
 - Book tickets atomically with live total calculation and booking confirmation details.
 - View personal booking history (`My Bookings`) with status filtering (`All`, `CONFIRMED`, `CANCELLED`) and cancel eligible future bookings.
 
@@ -25,7 +31,7 @@ A full-stack **Event Ticket Booking System** built with **FastAPI**, **SQLAlchem
 - **Backend**: Python `3.12.6`, FastAPI `0.166.0`, SQLAlchemy `2.1.10`, psycopg `3.3.10`, Alembic `1.20.1`, Pydantic `2.14.4`, Pydantic Settings `2.16.4`, PyJWT `2.15.1`, Argon2 (`argon2-cffi==25.1.0`), Uvicorn `0.56.0`
 - **Frontend**: React `19.3.1`, React Router DOM, Vite `8.4.0`, Tailwind CSS `4.3.5`, Lucide React `1.89.0`
 - **Testing & Quality**: Pytest `9.2.0`, pytest-cov `7.1.0`, HTTPX `0.29.0`, Ruff `0.17.7`, Vitest `5.1.2`, React Testing Library, ESLint `9.39.5`, Playwright `1.51.1`
-- **Infrastructure**: PostgreSQL `16`, Docker Compose, GitHub Actions CI
+- **Infrastructure**: PostgreSQL `16`, Docker Compose, Render (Docker combined single-URL deployment), GitHub Actions CI
 
 ---
 
@@ -95,6 +101,7 @@ incubyte/
 ├── prompts/               # Complete unedited AI chat exports
 ├── reports/               # Generated test & coverage reports
 ├── screenshots/           # Application screenshots (capture after starting PG + app)
+├── Dockerfile             # Combined multi-stage production image (frontend dist + FastAPI)
 ├── docker-compose.yml
 └── README.md
 ```
@@ -187,7 +194,7 @@ cd backend
 # Frontend lint, Vitest + RTL suite, and build
 cd frontend
 npm run lint
-npx vitest run --coverage --reporter=default --reporter=junit --outputFile=../reports/frontend-test-results.xml
+npx vitest run --reporter=default --reporter=junit --outputFile=../reports/frontend-test-results.xml
 npm run build
 
 # Playwright E2E (requires live backend + PostgreSQL + frontend dev server)
@@ -197,8 +204,8 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-- **Backend Unit & PostgreSQL Integration Tests**: `89 passed, 0 failed, 0 skipped` (`91%` combined coverage across `992` statements + `144` branches, including real PostgreSQL `SELECT FOR UPDATE` concurrency tests).
-- **Frontend Vitest + RTL Tests**: `9 passed, 0 failed` (`77.53%` statement / `81.11%` line coverage), `eslint .` clean, `vite build` clean.
+- **Backend Unit & PostgreSQL Integration Tests**: `89 passed, 0 failed, 0 skipped` (`91%` combined coverage across `992` statements + `144` branches, including real PostgreSQL `SELECT ... FOR UPDATE` concurrency tests).
+- **Frontend Vitest + RTL Tests**: `9 passed, 0 failed` (`3` test files, `7.26s`), `eslint .` clean, `vite build` clean.
 - **Playwright E2E**: Specs implemented in `e2e/tests/eventora.spec.js`; run with `npm run test:e2e` once Chromium is installed.
 
 ---
@@ -207,22 +214,21 @@ npm run test:e2e
 
 - **Token Storage Trade-off**: The React SPA stores the Bearer JWT in `sessionStorage` to preserve login across tab refreshes while avoiding `localStorage` persistence; in production, HttpOnly `SameSite` cookies paired with CSRF protection would further mitigate XSS token theft.
 - **Not Implemented (Out of Scope / Production Hardening)**: Login/registration rate limiting, TLS termination, email/OTP verification, and external monitoring.
-- **Local Environment**: Port `8000` was occupied by an unrelated Windows service during local probing (use `--port 8011` and update `VITE_API_BASE_URL` if needed), and PostgreSQL/Docker must be started before running online migrations, integration tests, and E2E tests.
+- **Local Environment**: Port `8000` may be occupied by an unrelated Windows service locally (use `--port 8011` and update `VITE_API_BASE_URL` if needed), and PostgreSQL must be started before running local migrations, integration tests, and E2E tests.
 
 ---
 
 ## My AI Usage
 
-### AI Tools Used
-- **ChatGPT**: Used prior to implementation to analyze the Incubyte Event Ticket Booking System assessment PDF, design the 5-phase engineering roadmap, and draft the implementation prompt.
-- **Gemini (Google Antigravity)**: Used inside the project workspace to implement the backend (FastAPI, SQLAlchemy, Alembic, PyJWT, Argon2) and frontend (React, Vite, Tailwind CSS) across Red-Green-Refactor TDD cycles, write unit/integration/E2E tests, run linters and test suites, and author technical documentation.
+### Which AI Tools I Used
+- **ChatGPT**: Used before coding to break down the Incubyte Event Ticket Booking System assessment requirements, structure the modular monolith layers, and plan the 5-phase TDD roadmap.
+- **Gemini (Google Antigravity)**: Used inside my IDE throughout implementation for Red-Green-Refactor test-first development, FastAPI/SQLAlchemy/React coding, debugging runtime and deployment issues, and refining documentation.
 
-### How AI Suggestions Were Reviewed & Validated
-- Every backend endpoint and model was preceded by failing tests executed via `pytest` before writing implementation code.
-- Automated checks caught real defects during development (for example, `Settings.parse_cors_origins` accepting JSON object strings, `react-hooks/set-state-in-effect` warnings in React 19 modals/effects, and Ruff formatting/lint findings), which were resolved and re-verified.
-- Unexecuted PostgreSQL integration tests, online migrations, and live E2E runs are transparently marked as blocked rather than assumed passing.
+### How I Used Them
+- **Architecture & Requirements Breakdown**: I used ChatGPT to review the assessment brief and compare layered backend boundaries (`routers -> services -> repositories -> models`), while deciding on the core domain safeguards myself—such as `Decimal` pricing with historical booking snapshots, row-level `SELECT ... FOR UPDATE` locking for seat integrity, soft deletes when events have bookings, and keeping admin provisioning strictly CLI-only rather than exposing a public admin signup route.
+- **Test-Driven Implementation**: Rather than generating the whole app at once, I used Gemini incrementally in Red-Green-Refactor cycles—writing failing `pytest` and `vitest` tests first for auth, event search, concurrency-safe bookings, and UI filters, running them to confirm expected failures, implementing the minimal clean solution, and committing small steps with explicit AI co-authorship trailers.
+- **Debugging, Code Review & Deployment**: I used Gemini to help trace concrete issues I hit along the way—such as local PostgreSQL connection refusals when the service was stopped, CORS origin parsing, React 19 hook lint errors (`eslint`), Render PostgreSQL SSL connection issues during remote admin creation, and bundling the React build inside the FastAPI Docker image for a single combined URL on Render. Every change was verified by re-running `ruff`, `eslint`, `pytest`, `vitest`, `vite build`, and manually testing the live app.
 
-### Personal Reflection (To Review & Complete)
-> **[USER ACTION REQUIRED]**: Please review the details above and add your genuine personal reflection here on how ChatGPT and Gemini impacted your workflow, architectural understanding, TDD discipline, and debugging before final submission.
-#   E v e n t - T i c k e t - B o o k i n g - S y s t e m  
- 
+### Reflection on How AI Impacted My Workflow
+- AI compressed repetitive setup time—such as Alembic migration wiring, Pydantic schemas, Tailwind component styling, and test fixtures—which let me spend more attention on business invariants, security boundaries, and failure edge cases.
+- Relying on automated checks and real execution remained critical: linters, strict tests, and live testing caught subtle bugs (for example, CORS config edge cases, empty/ambiguous date filter labels in the UI, and remote DB SSL failures) that generated code alone does not catch. Using AI as a fast pair programmer under strict TDD discipline made development noticeably faster without sacrificing ownership of the architecture or code quality.

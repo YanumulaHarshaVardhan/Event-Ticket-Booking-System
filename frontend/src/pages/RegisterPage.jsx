@@ -60,16 +60,17 @@ export function RegisterPage() {
 
   return (
     <div className="mx-auto max-w-md py-6">
-      <div className="surface-card p-8">
-        <div className="text-center">
-          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+      <div className="surface-card overflow-hidden">
+        <div className="bg-gradient-to-r from-indigo-600 to-violet-600 px-8 py-6 text-center text-white">
+          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-xs">
             <UserPlus className="h-6 w-6" aria-hidden="true" />
           </span>
-          <h1 className="mt-4 text-2xl font-bold text-slate-900">Create your account</h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <h1 className="mt-3 text-2xl font-extrabold tracking-tight">Create your account</h1>
+          <p className="mt-1 text-sm text-indigo-100">
             Join Eventora to discover and book upcoming live experiences.
           </p>
         </div>
+        <div className="p-8">
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
           <div>
@@ -179,6 +180,7 @@ export function RegisterPage() {
             Sign in
           </Link>
         </p>
+        </div>
       </div>
     </div>
   )

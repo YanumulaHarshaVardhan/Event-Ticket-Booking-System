@@ -157,7 +157,9 @@ export function MyBookingsPage() {
             return (
               <article
                 key={booking.id}
-                className="surface-card flex flex-col justify-between gap-5 p-6 sm:flex-row sm:items-center"
+                className={`surface-card flex flex-col justify-between gap-5 border-l-4 p-6 transition hover:shadow-md sm:flex-row sm:items-center ${
+                  isConfirmed ? 'border-l-emerald-500' : 'border-l-slate-300'
+                }`}
               >
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-2.5">
