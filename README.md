@@ -26,6 +26,22 @@ A full-stack **Event Ticket Booking System** built with **FastAPI**, **SQLAlchem
 
 ---
 
+## Application Screenshots
+
+### 1. Login Page
+![Eventora Login Page](screenshots/01-login-page.jpg)
+
+### 2. Create Account Page
+![Eventora Register Page](screenshots/02-register-page.jpg)
+
+### 3. Events Dashboard & Filters
+![Eventora Events Dashboard](screenshots/03-events-dashboard.jpg)
+
+### 4. Event Cards & Booking Action
+![Eventora Event Cards](screenshots/04-event-cards-and-booking.jpg)
+
+---
+
 ## Technology Stack
 
 - **Backend**: Python `3.12.6`, FastAPI `0.166.0`, SQLAlchemy `2.1.10`, psycopg `3.3.10`, Alembic `1.20.1`, Pydantic `2.14.4`, Pydantic Settings `2.16.4`, PyJWT `2.15.1`, Argon2 (`argon2-cffi==25.1.0`), Uvicorn `0.56.0`
